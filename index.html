@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TMB Suivi">
+<meta name="theme-color" content="#ffffff">
+<title>TMB Suivi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--panel:#fff;--soft:#F2F2F7;--line:#E5E5EA;--txt:#1C1C1E;--mid:#6C6C70;--faint:#AEAEB2;--red:#E5242C;--green:#1E8E3E;--cond:'Barlow Condensed','Arial Narrow',sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1013;--panel:#1A1C20;--soft:#24272D;--line:#2B2E35;--txt:#F2F2F5;--mid:#9A9CA5;--faint:#5A5D66}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 20px}
+.club{font-size:12px;color:var(--mid);font-weight:600;letter-spacing:.04em}
+h1{font:800 32px/1 var(--cond);text-transform:uppercase;margin:2px 0 12px}
+h2{font:800 22px/1 var(--cond);text-transform:uppercase;margin:18px 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.todo{background:#FFF1F1;border:1px solid #F5C2C2}
+@media (prefers-color-scheme:dark){.todo{background:#3A1E20;border-color:#6B2C30}}
+.todo b{display:block}.todo p{margin:2px 0 8px;font-size:14px;color:var(--mid)}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.btn.g{background:var(--soft);color:var(--txt)}.btn.w{width:100%}
+.btn:disabled{opacity:.45}
+.days{display:flex;gap:2px;background:var(--panel);border-radius:14px;padding:3px;margin-bottom:10px}
+.days button{flex:1;padding:6px 0;border-radius:11px;background:none;text-align:center;line-height:1.1}
+.days button small{display:block;font-size:10px;color:var(--mid);font-weight:600}
+.days button b{font-size:16px}
+.days button.on{background:var(--txt);color:var(--bg)}.days button.on small{color:inherit}
+.days button.auj b{color:var(--red)}.days button.on.auj b{color:inherit}
+.days button i{display:block;width:5px;height:5px;border-radius:50%;margin:2px auto 0;background:transparent}
+.days button i.d{background:var(--mid)}
+.ev{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:14px;padding:10px;margin-bottom:8px}
+.ev .h{width:48px;font-weight:700;font-size:14px}
+.ev .bar{width:6px;align-self:stretch;border-radius:3px}
+.ev .t{flex:1}.ev .t b{display:block;font:800 18px/1.05 var(--cond);text-transform:uppercase}
+.ev .t span{font-size:13px;color:var(--mid)}
+.ok{color:var(--green);font-weight:700;font-size:13px}
+.empty{color:var(--mid);text-align:center;padding:24px 0}
+nav[hidden]{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:.5px solid var(--line);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;font-size:12px;font-weight:600;color:var(--mid);padding:8px 0}
+nav button.on{color:var(--red)}
+#badge:not(:empty){display:inline-block;min-width:18px;padding:1px 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;margin-left:2px}
+.detail .band{border-radius:16px;padding:16px;color:#fff;margin-bottom:12px}.detail .band b{display:block;font:800 26px/1 var(--cond);text-transform:uppercase}
+.detail .row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.detail .row span{width:72px;color:var(--mid);font-size:14px;flex:none}
+.li,.grid .e{cursor:pointer}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.scale button{border-radius:14px;padding:10px 4px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#1C1C1E;border:3px solid transparent}
+.scale button b{font:800 30px/1 var(--cond)}.scale button span{font-size:11.5px;font-weight:600;text-align:center}
+.scale button.on{border-color:var(--txt);transform:scale(1.04)}
+.q{margin-bottom:14px}.q b{font:800 20px var(--cond);text-transform:uppercase}
+.q .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.q .opts button{border-radius:12px;padding:8px 2px;background:var(--soft);font-size:11px;font-weight:600;color:var(--mid);min-height:58px;line-height:1.15}
+.q .opts button b{display:block;font:800 20px var(--cond);color:var(--txt)}
+.q .opts button.on{color:#1C1C1E}.q .opts button.on b{color:#1C1C1E}
+.field{display:flex;align-items:center;gap:10px;margin:8px 0}
+.field input,.field textarea{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:0;background:var(--soft);color:var(--txt)}
+textarea{min-height:64px;resize:vertical}
+.top{display:flex;align-items:center;gap:8px}.top .x{margin-left:auto}
+.msg{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--txt);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;max-width:90vw;text-align:center;z-index:9}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:.5px solid var(--line);text-align:left}th{font-size:11px;color:var(--mid)}
+
+.head{background:#1C1C1E;color:#fff;border-radius:16px 16px 0 0;padding:12px;display:flex;align-items:center;gap:10px}
+.head .tmb{background:var(--red);border-radius:10px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font:800 15px var(--cond)}
+.head b{font:800 22px/1 var(--cond);text-transform:uppercase;display:block}.head small{font-size:11px;opacity:.75}
+.head .pm{margin-left:auto;background:var(--red);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.sheet{border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;overflow:hidden;margin-bottom:12px}
+.seg{display:flex;gap:2px;background:var(--soft);border-radius:10px;padding:3px;margin:10px 0}
+.seg button{flex:1;background:none;border-radius:8px;padding:7px 0;font-size:13px;font-weight:600;color:var(--mid)}
+.seg button.on{background:var(--panel);color:var(--txt);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.day{font-size:12px;font-weight:800;letter-spacing:.05em;color:var(--mid);text-transform:uppercase;margin:12px 2px 6px}
+.day.auj{color:var(--red)}
+.li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.li .bar{width:4px;align-self:stretch;border-radius:2px}.li .h{width:52px;font-weight:700}
+.li .t{flex:1}.li .t b{display:block;font-weight:600}.li .t span{font-size:13px;color:var(--mid)}
+.grid{display:grid;grid-template-columns:26px repeat(7,minmax(0,1fr));position:relative}
+.grid .dh{text-align:center;padding:6px 0 4px;font-size:10px;color:var(--mid);font-weight:600;line-height:1.1;border-bottom:1px solid var(--line)}
+.grid .dh b{display:block;font:800 17px var(--cond);color:var(--txt)}
+.grid .dh.auj{background:#1C1C1E;color:#fff;border-radius:8px}.grid .dh.auj b{color:#fff}
+.grid .col{position:relative;border-left:1px solid var(--line);background-color:#fff}
+.grid .hr{font-size:9px;color:var(--faint);text-align:right;padding-right:3px}
+.grid .e{position:absolute;left:1px;right:1px;border-radius:5px;color:#fff;padding:2px 3px;overflow:hidden;font:800 9.5px/1.05 var(--cond);text-transform:uppercase;word-break:break-word}
+.grid .e .lx{margin-top:1px;font-weight:500;opacity:.95;word-break:break-word;hyphens:auto}
+.grid .e span{display:block;font:600 8.5px/1.1 -apple-system,sans-serif;text-transform:none;opacity:.9}
+.lieux div{padding:6px 10px;font-size:11.5px;color:#fff}.lieux b{font:800 12px var(--cond);text-transform:uppercase}
+.rpeline{display:flex;gap:3px;margin:14px 0 6px}
+.rpeline button{flex:1;height:52px;border-radius:9px;font:800 20px var(--cond);color:#1C1C1E;border:3px solid transparent;padding:0}
+.rpeline button.on{border-color:var(--txt);transform:translateY(-3px)}
+.rpelab{display:flex;justify-content:space-between;font-size:11px;color:var(--mid);font-weight:600}
+.rpesel{text-align:center;margin:14px 0 8px;min-height:62px}.rpesel b{display:block;font:800 46px/1 var(--cond)}.rpesel span{font-size:15px;font-weight:600;color:var(--mid)}
+.demo{background:#FFF8D6;color:#5A4A00;font-size:12px;text-align:center;padding:4px}
+</style>
+</head>
+<body>
+<div id="app" class="wrap"><p class="empty">Chargement…</p></div>
+<nav id="nav" hidden><button data-tab="planning" class="on">Planning</button><button data-tab="repondre">À répondre <span id="badge"></span></button><button data-tab="reponses">Mes réponses</button><button data-tab="aide">Aide</button></nav>
+<script>
+{
+const URL_API = 'https://fnczmpjfzkskimqawimw.supabase.co/rest/v1/rpc/';
+const CLE = 'sb_publishable_wBtX6L6flBzda526Goez7g_sm6WDIXE';
+const CR10 = [[0, 'Repos'], [1, 'Très très facile'], [2, 'Facile'], [3, 'Modéré'], [4, 'Un peu dur'], [5, 'Dur'], [6, ''], [7, 'Très dur'], [8, ''], [9, ''], [10, 'Maximal']];
+const CRC = ['#E8F5E9', '#C8E6C9', '#A5D6A7', '#DCEFA0', '#FFF59D', '#FFE082', '#FFCC80', '#FFAB91', '#FF8A65', '#F4511E', '#C62828'];
+const Q = [['sommeil', 'Sommeil', ['Très mauvais', 'Mauvais', 'Moyen', 'Bon', 'Excellent']], ['fatigue', 'Fatigue', ['Épuisé', 'Fatigué', 'Normal', 'Frais', 'Très frais']], ['courbatures', 'Courbatures', ['Très fortes', 'Fortes', 'Modérées', 'Légères', 'Aucune']], ['stress', 'Stress', ['Très stressé', 'Stressé', 'Normal', 'Détendu', 'Très détendu']]];
+const QC = ['#E5484D', '#F5A524', '#F5D90A', '#8BD17C', '#22C55E'];
+const JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const $ = s => document.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const hm = m => Math.floor(m / 60) + 'h' + (m % 60 ? pad(m % 60) : '');
+const d = s => { const [y, m, j] = s.split('-').map(Number); return new Date(y, m - 1, j, 12); };
+const iso = x => x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate());
+const addJ = (s, n) => { const x = d(s); x.setDate(x.getDate() + n); return iso(x); };
+const fmt = s => { const x = d(s); return JOURS[x.getDay()] + ' ' + x.getDate() + ' ' + MOIS[x.getMonth()]; };
+const safeColor = c => /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#2A5BB5';
+
+/* ---------- code du joueur : dans le lien (#c=…), gardé sur le téléphone ---------- */
+let code = '';
+const h = new URLSearchParams(location.hash.slice(1));
+const DEMO = h.has('demo');
+try { if (h.get('c')) { code = h.get('c'); localStorage.setItem('tmb-code', code); } else code = localStorage.getItem('tmb-code') || ''; } catch (e) { code = h.get('c') || ''; }
+
+/* ---------- accès à la base (ou données de démo) ---------- */
+let demo = null;
+function demoData() {
+  const auj = iso(new Date()), now = new Date();
+  const HA = ['Halle Mon Conseil', '75 rue de la Chapelle, 37100 Tours'], CH = ['Chambrerie', '8b rue Daniel Mayer, 37100 Tours'], KI = ['Cabinet de kiné', 'Adresse du cabinet (exemple)'];
+  const S = [[-2, 600, 90, 'MUSCULATION', '#E67424', CH, 6, ''], [-1, 1020, 100, 'ENT COLLECTIF', '#2A5BB5', HA, null, ''], [0, 600, 90, 'MUSCULATION', '#E67424', CH, null, ''], [0, 1020, 100, 'ENT COLLECTIF', '#2A5BB5', HA, null, 'Prévoir maillot réversible.'], [1, 540, 30, 'KINÉ · RDV PERSO', '#9B7FD4', KI, null, 'Apporte ton ordonnance et une serviette.', false], [1, 600, 75, 'ENT INDIV', '#139C8C', HA, null, ''], [1, 1050, 90, 'ENT COLLECTIF', '#2A5BB5', HA, null, ''], [3, 1200, 120, 'MATCH · ORCHIES', '#E5242C', HA, null, 'Rendez-vous salle à 18h30.']];
+  return { joueur: { id: 'demo', prenom: 'Melvyn', nom: 'Ebonkoli', numero: '7', consentement: true }, aujourdhui: auj, maintenant: iso(now) + 'T' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':00', reglages: { wellness_jours: 'seance', wellness_liste: [], wellness_avant: '09:30:00', rpe_delai_jours: 2 },
+    seances: S.map((x, i) => ({ id: 'd' + i, jour: addJ(auj, x[0]), debut: x[1], duree: x[2], titre: x[3], couleur: x[4], lieu: x[5][0], adresse: x[5][1], infos: x[7], rpe_demande: x[8] !== false, mon_rpe: x[6] })),
+    wellness: [{ jour: addJ(auj, -1), sommeil: 4, fatigue: 3, courbatures: 3, stress: 4, heures_sommeil: 7.5 }, { jour: addJ(auj, -2), sommeil: 3, fatigue: 2, courbatures: 2, stress: 3, heures_sommeil: 6.5 }] };
+}
+async function rpc(fn, args) {
+  if (DEMO) {
+    demo = demo || demoData();
+    if (fn === 'joueur_rpe') { const s = demo.seances.find(x => x.id === args.p_seance); if (s) s.mon_rpe = args.p_rpe; }
+    if (fn === 'joueur_wellness') { demo.wellness = demo.wellness.filter(w => w.jour !== demo.aujourdhui); demo.wellness.unshift({ jour: demo.aujourdhui, sommeil: args.p_sommeil, fatigue: args.p_fatigue, courbatures: args.p_courbatures, stress: args.p_stress, heures_sommeil: args.p_heures }); }
+    return fn === 'joueur_moi' ? JSON.parse(JSON.stringify(demo)) : null;
+  }
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(URL_API + fn, { method: 'POST', headers: { apikey: CLE, 'Content-Type': 'application/json' }, body: JSON.stringify(args), signal: ctl.signal });
+    const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) { /* */ }
+    if (!r.ok) throw new Error((j && j.message) || 'Erreur ' + r.status);
+    return j;
+  } catch (e) { if (e.name === 'AbortError') throw new Error('Pas de réseau, réessaie.'); throw e; } finally { clearTimeout(t); }
+}
+const toast = t => { const m = document.createElement('div'); m.className = 'msg'; m.textContent = t; document.body.appendChild(m); setTimeout(() => m.remove(), 2600); };
+
+/* ---------- état ---------- */
+let D = null, tab = 'planning', jour = null, vue = null, semOff = 0, mode = 'liste';
+try { mode = localStorage.getItem('tmb-mode') || 'liste'; } catch (e) { /* */ }
+const isoWeek = s => { const x = d(s); const t = new Date(x.getFullYear(), x.getMonth(), x.getDate() + 3 - (x.getDay() + 6) % 7); const w1 = new Date(t.getFullYear(), 0, 4); return 1 + Math.round(((t - w1) / 864e5 - 3 + (w1.getDay() + 6) % 7) / 7); }; // vue = {type:'rpe', s} | {type:'wellness'}
+const nowMin = () => { const t = D.maintenant.split('T')[1] || '00:00'; return +t.slice(0, 2) * 60 + +t.slice(3, 5); };
+const fin = s => s.jour < D.aujourdhui ? -1 : s.jour > D.aujourdhui ? 1 : (s.debut + s.duree <= nowMin() ? -1 : 1); // -1 terminée
+const rpeAFaire = () => D.seances.filter(s => s.rpe_demande && s.mon_rpe == null && fin(s) < 0 && s.jour >= addJ(D.aujourdhui, -(D.reglages.rpe_delai_jours || 2)));
+const wellnessDuJour = () => D.wellness.find(w => w.jour === D.aujourdhui);
+const wellnessDemande = () => { const r = D.reglages || {}; if (r.wellness_jours === 'tous') return true; if (r.wellness_jours === 'liste') return (r.wellness_liste || []).includes(D.aujourdhui); return D.seances.some(s => s.jour === D.aujourdhui); };
+
+const aFaire = () => { const l = []; if (wellnessDemande() && !wellnessDuJour()) l.push({ type: 'wellness' }); rpeAFaire().forEach(s => l.push({ type: 'rpe', s })); return l; };
+async function charger() {
+  if (!code && !DEMO) { $('#app').innerHTML = '<div class="club">TOURS MÉTROPOLE BASKET</div><h1>Suivi joueurs</h1><div class="card"><p>Ouvre ce site avec <b>le lien personnel</b> envoyé par ton préparateur physique.</p></div>'; return; }
+  try { D = await rpc('joueur_moi', { p_code: code }); }
+  catch (e) { $('#app').innerHTML = '<div class="club">TOURS MÉTROPOLE BASKET</div><h1>Oups</h1><div class="card"><p>' + esc(/code/.test(e.message) ? 'Ce lien n’est plus valable. Demande un nouveau lien à ton préparateur.' : e.message) + '</p><button class="btn w" id="re">Réessayer</button></div>'; $('#re').onclick = charger; return; }
+  jour = jour || D.aujourdhui; draw();
+}
+
+function draw() {
+  $('#nav').hidden = !D.joueur.consentement || !!vue;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const app = $('#app'), J = D.joueur;
+  const bandeau = DEMO ? '<div class="demo">Mode démo : rien n’est envoyé</div>' : '';
+  if (!J.consentement) {
+    app.innerHTML = bandeau + '<div class="club">TOURS MÉTROPOLE BASKET</div><h1>Bienvenue ' + esc(J.prenom) + '</h1><div class="card"><p>Ici tu verras ton planning et tu répondras chaque jour à deux questions rapides : ton <b>bien-être</b> le matin et ton <b>ressenti (RPE)</b> après chaque séance.</p><p>Ces réponses sont des données de santé. Elles servent uniquement au staff du club (préparateur physique et coach) pour adapter ta charge d’entraînement. Elles ne sont jamais partagées avec les autres joueurs. Tu peux demander à les consulter ou à les effacer à tout moment auprès de ton préparateur.</p><button class="btn w" id="ok">J’accepte</button></div>';
+    $('#ok').onclick = async () => { try { await rpc('joueur_consentement', { p_code: code }); await charger(); } catch (e) { toast(e.message); } };
+    return;
+  }
+  if (vue && vue.type === 'rpe') return drawRpe(app, bandeau);
+  if (vue && vue.type === 'wellness') return drawWellness(app, bandeau);
+  if (vue && vue.type === 'detail') return drawDetail(app, bandeau);
+  const bd = $('#badge'); if (bd) bd.textContent = aFaire().length || '';
+  if (tab === 'repondre') return drawRepondre(app, bandeau);
+  if (tab === 'reponses') return drawReponses(app, bandeau);
+  if (tab === 'aide') return drawAide(app, bandeau);
+  // ----- planning -----
+  const nb = aFaire().length;
+  let todo = nb ? '<div class="card todo" data-tab="repondre" style="cursor:pointer"><b>' + nb + ' questionnaire' + (nb > 1 ? 's' : '') + ' à remplir</b><p style="margin:2px 0 0">Touche ici pour répondre →</p></div>' : '';
+  const lundi0 = addJ(D.aujourdhui, -((d(D.aujourdhui).getDay() + 6) % 7)), lundi = addJ(lundi0, 7 * semOff), dim = addJ(lundi, 6);
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => addJ(lundi, i));
+  const wk = D.seances.filter(s => s.jour >= lundi && s.jour <= dim).sort((x, y) => x.jour.localeCompare(y.jour) || x.debut - y.debut);
+  const match = D.seances.find(s => /match/i.test(s.titre) && (s.jour > D.aujourdhui || (s.jour === D.aujourdhui && s.debut + s.duree > nowMin())));
+  const noteBtn = s => s.mon_rpe != null ? '<span class="ok">RPE ' + s.mon_rpe + ' ✓</span>' : (s.rpe_demande && fin(s) < 0 && s.jour >= addJ(D.aujourdhui, -(D.reglages.rpe_delai_jours || 2)) ? '<button class="btn" style="min-height:34px;padding:0 12px;font-size:13px" data-act="rpe" data-id="' + esc(s.id) + '">Noter</button>' : '');
+  const lieu = s => esc(s.lieu) + (s.lieu ? ' · ' : '') + hm(s.debut) + ' – ' + hm(s.debut + s.duree);
+  let corps;
+  if (mode === 'liste') {
+    corps = '<div style="padding:4px 10px 6px">' + (days.filter(x => wk.some(s => s.jour === x)).map(x => '<div class="day' + (x === D.aujourdhui ? ' auj' : '') + '">' + (x === D.aujourdhui ? 'Aujourd’hui · ' : '') + esc(fmt(x)) + '</div>' + wk.filter(s => s.jour === x).map(s => '<div class="li" data-act="detail" data-id="' + esc(s.id) + '"><i class="bar" style="background:' + safeColor(s.couleur) + '"></i><span class="h">' + hm(s.debut) + '</span><div class="t"><b>' + esc(s.titre) + '</b><span>' + esc(s.lieu) + '</span></div>' + noteBtn(s) + '</div>').join('')).join('') || '<p class="empty">Repos, rien de prévu cette semaine.</p>') + '</div>';
+  } else {
+    const H0 = 8, H1 = 22, PX = 40;
+    let g = '<div class="grid"><div class="dh"></div>' + days.map(x => '<div class="dh' + (x === D.aujourdhui ? ' auj' : '') + '">' + JOURS[d(x).getDay()].replace('.', '') + '<b>' + d(x).getDate() + '</b></div>').join('');
+    g += '<div style="position:relative;height:' + (H1 - H0) * PX + 'px">' + Array.from({ length: H1 - H0 }, (_, i) => '<div class="hr" style="position:absolute;top:' + (i * PX - 5) + 'px;right:0">' + (H0 + i) + 'h</div>').join('') + '</div>';
+    g += days.map(x => '<div class="col" style="height:' + (H1 - H0) * PX + 'px;background:repeating-linear-gradient(to bottom,transparent 0,transparent ' + (PX - 1) + 'px,var(--line) ' + (PX - 1) + 'px,var(--line) ' + PX + 'px)">' + wk.filter(s => s.jour === x).map(s => { const top = Math.max(0, (s.debut / 60 - H0) * PX), ht = Math.max(16, s.duree / 60 * PX - 2); return '<div class="e" data-act="detail" data-id="' + esc(s.id) + '" style="top:' + top + 'px;height:' + ht + 'px;background:' + safeColor(s.couleur) + '">' + esc(s.titre) + '<span>' + hm(s.debut) + (s.mon_rpe != null ? ' ✓' : '') + '</span>' + (s.lieu ? '<span class="lx">' + esc(s.lieu) + '</span>' : '') + '</div>'; }).join('') + '</div>').join('') + '</div>';
+    corps = g + '<p style="font-size:11.5px;color:var(--mid);margin:6px 10px">Touche une séance pour voir le lieu, l’adresse et les infos.</p>';
+  }
+  const lieux = []; wk.forEach(s => { if (s.lieu && !lieux.some(l => l[0] === s.lieu)) lieux.push([s.lieu, safeColor(s.couleur)]); });
+  const pied = '' && lieux.length ? '<div class="lieux">' + lieux.map(([l, c]) => '<div style="background:' + c + '"><b>' + esc(l) + '</b></div>').join('') + '</div>' : '';
+  app.innerHTML = bandeau + '<div class="club">TOURS MÉTROPOLE BASKET · #' + esc(J.numero) + '</div><h1>Salut ' + esc(J.prenom) + '</h1>' + todo +
+    '<div class="seg"><button data-act="mode" data-v="liste" class="' + (mode === 'liste' ? 'on' : '') + '">Liste</button><button data-act="mode" data-v="semaine" class="' + (mode === 'semaine' ? 'on' : '') + '">Semaine</button></div>' +
+    '<div class="head"><span class="tmb">TMB</span><div><b>Planning NM1 · S' + isoWeek(lundi) + '</b><small>Du ' + esc(fmt(lundi)) + ' au ' + esc(fmt(dim)) + '</small></div>' + (match ? '<span class="pm">' + esc(match.titre.replace(/^match\s*·?\s*/i, '') || 'Match') + ' · ' + esc(JOURS[d(match.jour).getDay()]) + ' ' + hm(match.debut) + '</span>' : '') + '</div>' +
+    '<div class="sheet">' + corps + pied + '</div>' +
+    '<div style="display:flex;gap:8px"><button class="btn g" style="flex:1" data-act="sem" data-v="-1"' + (semOff <= -1 ? ' disabled' : '') + '>← Précédente</button><button class="btn g" style="flex:1" data-act="sem" data-v="1"' + (semOff >= 2 ? ' disabled' : '') + '>Suivante →</button></div>';
+}
+
+function drawRpe(app, bandeau) {
+  const s = vue.s, v = vue.v;
+  app.innerHTML = bandeau + '<div class="top"><div class="club">' + esc(fmt(s.jour)) + ' · ' + hm(s.debut) + '</div><button class="btn g x" data-act="retour" style="min-height:36px">Annuler</button></div><h1>' + esc(s.titre) + '</h1><div class="card"><b>Comment as-tu trouvé la séance dans son ensemble ?</b><div style="font-size:13px;color:var(--mid)">Réponds pour toute la séance, pas seulement la fin.</div>' +
+    '<div class="rpesel">' + (v == null ? '<span>Touche une note de 0 à 10</span>' : '<b style="color:' + (v >= 9 ? CRC[v] : 'var(--txt)') + '">' + v + '</b><span>' + (CR10[v][1] || (v === 6 ? 'Dur +' : 'Très dur +')) + '</span>') + '</div>' +
+    '<div class="rpeline">' + CR10.map(([n]) => '<button data-act="note" data-v="' + n + '" class="' + (v === n ? 'on' : '') + '" style="background:' + CRC[n] + ';color:' + (n >= 9 ? '#fff' : '#1C1C1E') + '">' + n + '</button>').join('') + '</div>' +
+    '<div class="rpelab"><span>Repos</span><span>Modéré</span><span>Dur</span><span>Très dur</span><span>Max</span></div>' +
+    '<button class="btn w" style="margin-top:16px" data-act="envoyer-rpe"' + (v == null ? ' disabled' : '') + '>Envoyer' + (v != null ? ' · RPE ' + v : '') + '</button></div>';
+}
+function drawWellness(app, bandeau) {
+  const w = vue.w;
+  const tot = Q.reduce((a, [k]) => a + (w[k] || 0), 0), complet = Q.every(([k]) => w[k]);
+  app.innerHTML = bandeau + '<div class="top"><div class="club">' + esc(fmt(D.aujourdhui)) + '</div><button class="btn g x" data-act="retour" style="min-height:36px">Annuler</button></div><h1>Bien-être du matin</h1><div class="card">' +
+    Q.map(([k, n, ls]) => '<div class="q"><b>' + n + '</b><div class="opts">' + ls.map((l, i) => '<button data-act="q" data-k="' + k + '" data-v="' + (i + 1) + '" class="' + (w[k] === i + 1 ? 'on' : '') + '" style="' + (w[k] === i + 1 ? 'background:' + QC[i] : '') + '"><b>' + (i + 1) + '</b>' + l + '</button>').join('') + '</div></div>').join('') +
+    '<div class="field"><span style="flex:1">Heures de sommeil</span><input id="hs" inputmode="decimal" placeholder="ex. 7,5" style="max-width:110px" value="' + esc(w.h == null ? '' : String(w.h).replace('.', ',')) + '"></div>' +
+    '<div class="field"><textarea id="rq" maxlength="500" placeholder="Une douleur, une remarque ? (facultatif)">' + esc(w.r || '') + '</textarea></div>' +
+    '<button class="btn w" data-act="envoyer-w"' + (complet ? '' : ' disabled') + '>Envoyer' + (complet ? ' · score ' + tot + ' / 20' : '') + '</button></div>';
+}
+function drawRepondre(app, bandeau) {
+  const l = aFaire();
+  app.innerHTML = bandeau + '<div class="club">Questionnaires en attente</div><h1>À répondre</h1>' + (l.length ? l.map(x => x.type === 'wellness'
+    ? '<div class="card todo"><b>Bien-être du matin</b><p>Aujourd’hui · 4 questions, 20 secondes' + (D.reglages.wellness_avant ? ', avant ' + esc(D.reglages.wellness_avant.slice(0, 5).replace(':', 'h')) : '') + '.</p><button class="btn" data-act="wellness">Remplir</button></div>'
+    : '<div class="card todo"><b>RPE · ' + esc(x.s.titre) + '</b><p>' + esc(fmt(x.s.jour)) + ' à ' + hm(x.s.debut) + (x.s.lieu ? ' · ' + esc(x.s.lieu) : '') + '<br>À noter jusqu’au ' + esc(fmt(addJ(x.s.jour, D.reglages.rpe_delai_jours || 2))) + '</p>'<button class="btn" data-act="rpe" data-id="' + esc(x.s.id) + '">Noter ma séance</button></div>').join('')
+    : '<div class="card"><span class="ok">✓ Tout est à jour, merci !</span></div>');
+}
+function drawDetail(app, bandeau) {
+  const s = vue.s, q = encodeURIComponent([s.lieu, s.adresse].filter(Boolean).join(', '));
+  const rpe = s.mon_rpe != null ? '<span class="ok">Ton RPE : ' + s.mon_rpe + ' ✓</span>' : (s.rpe_demande && fin(s) < 0 && s.jour >= addJ(D.aujourdhui, -(D.reglages.rpe_delai_jours || 2)) ? '<button class="btn w" data-act="rpe" data-id="' + esc(s.id) + '">Noter ma séance</button>' : '');
+  app.innerHTML = bandeau + '<div class="top"><span></span><button class="btn g x" data-act="retour" style="min-height:36px">← Retour</button></div><div class="detail"><div class="band" style="background:' + safeColor(s.couleur) + '"><b>' + esc(s.titre) + '</b>' + esc(fmt(s.jour)) + ' · ' + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</div>' +
+    '<div class="card"><div class="row"><span>Lieu</span><b>' + (esc(s.lieu) || '—') + '</b></div><div class="row"><span>Adresse</span><div>' + (esc(s.adresse) || '—') + '</div></div>' + (s.infos ? '<div class="row" style="border:0"><span>Infos</span><div style="white-space:pre-wrap">' + esc(s.infos) + '</div></div>' : '') +
+    (q ? '<div style="display:flex;gap:8px;margin-top:10px"><a class="btn g" style="flex:1;text-decoration:none" href="https://maps.apple.com/?q=' + q + '">Plans (iPhone)</a><a class="btn g" style="flex:1;text-decoration:none" href="https://www.google.com/maps/search/?api=1&query=' + q + '">Google Maps</a></div>' : '') + '</div>' + rpe + '</div>';
+}
+function drawReponses(app, bandeau) {
+  const r = D.seances.filter(s => s.mon_rpe != null).sort((a, b) => b.jour.localeCompare(a.jour) || b.debut - a.debut);
+  const w = D.wellness;
+  app.innerHTML = bandeau + '<div class="club">14 derniers jours</div><h1>Mes réponses</h1><div class="card"><h2 style="margin-top:0">Bien-être</h2>' + (w.length ? '<table><tr><th>Jour</th><th>Som.</th><th>Fat.</th><th>Courb.</th><th>Stress</th><th>/20</th></tr>' + w.map(x => '<tr><td>' + esc(fmt(x.jour)) + '</td><td>' + (x.sommeil || '—') + '</td><td>' + (x.fatigue || '—') + '</td><td>' + (x.courbatures || '—') + '</td><td>' + (x.stress || '—') + '</td><td><b>' + ((x.sommeil || 0) + (x.fatigue || 0) + (x.courbatures || 0) + (x.stress || 0)) + '</b></td></tr>').join('') + '</table>' : '<p class="empty">Pas encore de réponse.</p>') + '</div>' +
+    '<div class="card"><h2 style="margin-top:0">RPE des séances</h2>' + (r.length ? '<table><tr><th>Séance</th><th>Jour</th><th>RPE</th></tr>' + r.map(s => '<tr><td>' + esc(s.titre) + '</td><td>' + esc(fmt(s.jour)) + '</td><td><b>' + s.mon_rpe + '</b></td></tr>').join('') + '</table>' : '<p class="empty">Pas encore de RPE.</p>') + '</div>';
+}
+function drawAide(app, bandeau) {
+  app.innerHTML = bandeau + '<h1>Aide</h1><div class="card"><b>Installer sur ton téléphone</b><p style="font-size:14px">iPhone : bouton Partager de Safari → « Sur l’écran d’accueil ».<br>Android : menu ⋮ de Chrome → « Ajouter à l’écran d’accueil ».</p></div><div class="card"><b>Le RPE</b><p style="font-size:14px">Environ 30 minutes après la séance, note l’effort de toute la séance de 0 (repos) à 10 (maximal). Sois honnête : il n’y a pas de bonne ou de mauvaise note.</p></div><div class="card"><b>Le bien-être</b><p style="font-size:14px">Le matin, 1 = mauvais, 5 = très bien. Tu peux corriger ta réponse dans la journée.</p></div><div class="card"><b>Tes données</b><p style="font-size:14px">Seul le staff les voit. Pour les consulter ou les effacer, demande à ton préparateur.</p></div>';
+}
+
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-act],[data-tab]'); if (!b || b.disabled) return;
+  if (b.dataset.tab) { tab = b.dataset.tab; vue = null; draw(); scrollTo(0, 0); return; }
+  const a = b.dataset.act;
+  if (a === 'jour') { jour = b.dataset.j; draw(); }
+  else if (a === 'sem') { semOff = Math.max(-1, Math.min(2, semOff + +b.dataset.v)); draw(); }
+  else if (a === 'mode') { mode = b.dataset.v; try { localStorage.setItem('tmb-mode', mode); } catch (e) { /* */ } draw(); }
+  else if (a === 'rpe') { const s = D.seances.find(x => x.id === b.dataset.id); if (s) { vue = { type: 'rpe', s, v: null }; draw(); scrollTo(0, 0); } }
+  else if (a === 'detail') { const s = D.seances.find(x => x.id === b.dataset.id); if (s) { vue = { type: 'detail', s }; draw(); scrollTo(0, 0); } }
+  else if (a === 'note') { vue.v = +b.dataset.v; draw(); }
+  else if (a === 'wellness') { const w = wellnessDuJour() || {}; vue = { type: 'wellness', w: { sommeil: w.sommeil, fatigue: w.fatigue, courbatures: w.courbatures, stress: w.stress, h: w.heures_sommeil, r: '' } }; draw(); scrollTo(0, 0); }
+  else if (a === 'q') { lire(); vue.w[b.dataset.k] = +b.dataset.v; draw(); }
+  else if (a === 'retour') { vue = null; draw(); }
+  else if (a === 'envoyer-rpe') {
+    b.disabled = true; b.textContent = 'Envoi…';
+    try { await rpc('joueur_rpe', { p_code: code, p_seance: vue.s.id, p_rpe: vue.v }); vue = null; toast('Merci, RPE envoyé ✓'); await charger(); }
+    catch (e) { toast(e.message); b.disabled = false; b.textContent = 'Réessayer'; }
+  } else if (a === 'envoyer-w') {
+    lire(); const w = vue.w;
+    if (w.h != null && (isNaN(w.h) || w.h < 0 || w.h > 16)) return toast('Heures de sommeil : un nombre entre 0 et 16.');
+    b.disabled = true; b.textContent = 'Envoi…';
+    try { await rpc('joueur_wellness', { p_code: code, p_sommeil: w.sommeil, p_fatigue: w.fatigue, p_courbatures: w.courbatures, p_stress: w.stress, p_heures: w.h, p_remarque: w.r || null }); vue = null; toast('Merci, bien-être envoyé ✓'); await charger(); }
+    catch (e) { toast(e.message); b.disabled = false; b.textContent = 'Réessayer'; }
+  }
+});
+function lire() { if (!vue || vue.type !== 'wellness') return; const hs = $('#hs'), rq = $('#rq'); if (hs) { const v = hs.value.trim().replace(',', '.'); vue.w.h = v === '' ? null : +v; } if (rq) vue.w.r = rq.value.slice(0, 500); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && D && !vue) charger(); });
+charger();
+}
+</script>
+</body>
+</html>
