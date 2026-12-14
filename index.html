@@ -239,7 +239,7 @@ function drawRepondre(app, bandeau) {
   const l = aFaire();
   app.innerHTML = bandeau + '<div class="club">Questionnaires en attente</div><h1>À répondre</h1>' + (l.length ? l.map(x => x.type === 'wellness'
     ? '<div class="card todo"><b>Bien-être du matin</b><p>Aujourd’hui · 4 questions, 20 secondes' + (D.reglages.wellness_avant ? ', avant ' + esc(D.reglages.wellness_avant.slice(0, 5).replace(':', 'h')) : '') + '.</p><button class="btn" data-act="wellness">Remplir</button></div>'
-    : '<div class="card todo"><b>RPE · ' + esc(x.s.titre) + '</b><p>' + esc(fmt(x.s.jour)) + ' à ' + hm(x.s.debut) + (x.s.lieu ? ' · ' + esc(x.s.lieu) : '') + '<br>À noter jusqu’au ' + esc(fmt(addJ(x.s.jour, D.reglages.rpe_delai_jours || 2))) + '</p>'<button class="btn" data-act="rpe" data-id="' + esc(x.s.id) + '">Noter ma séance</button></div>').join('')
+    : '<div class="card todo"><b>RPE · ' + esc(x.s.titre) + '</b><p>' + esc(fmt(x.s.jour)) + ' à ' + hm(x.s.debut) + (x.s.lieu ? ' · ' + esc(x.s.lieu) : '') + '<br>À noter jusqu’au ' + esc(fmt(addJ(x.s.jour, D.reglages.rpe_delai_jours || 2))) + '</p><button class="btn" data-act="rpe" data-id="' + esc(x.s.id) + '">Noter ma séance</button></div>').join('')
     : '<div class="card"><span class="ok">✓ Tout est à jour, merci !</span></div>');
 }
 function drawDetail(app, bandeau) {
