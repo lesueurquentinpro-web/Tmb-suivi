@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-title" content="TMB Suivi">
 <meta name="theme-color" content="#ffffff">
 <title>TMB Suivi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -164,10 +167,53 @@ async function rpc(fn, args) {
     return j;
   } catch (e) { if (e.name === 'AbortError') throw new Error('Pas de réseau, réessaie.'); throw e; } finally { clearTimeout(t); }
 }
+/* ---------- rappels (notifications) ---------- */
+const FN_RAPPELS = 'https://fnczmpjfzkskimqawimw.supabase.co/functions/v1/rappels';
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+let pushEtat = 'inconnu'; // inconnu | non | ios-ecran | bloque | actif | inactif
+const u8 = b => { const p = '='.repeat((4 - b.length % 4) % 4), r = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+async function pushVoir() {
+  if (!PUSH_OK) { pushEtat = IOS && !STANDALONE ? 'ios-ecran' : 'non'; return; }
+  if (Notification.permission === 'denied') { pushEtat = 'bloque'; return; }
+  try { const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('sw')), 4000))]), sub = await reg.pushManager.getSubscription(); pushEtat = sub ? 'actif' : 'inactif'; if (sub && code && !DEMO && D && D.joueur.consentement) pushEnvoyer(sub).catch(() => {}); } catch (e) { pushEtat = 'inactif'; }
+}
+async function pushEnvoyer(sub) { const j = sub.toJSON(); await rpc('joueur_push', { p_code: code, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_appareil: navigator.userAgent.slice(0, 120) }); }
+async function pushEssai() {
+  const r = await fetch(FN_RAPPELS, { method: 'POST', headers: { apikey: CLE, 'Content-Type': 'application/json' }, body: JSON.stringify({ essai: code }) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erreur || 'Erreur ' + r.status); return j.ok || 0;
+}
+async function pushActiver() {
+  if (DEMO) { toast('En démo, les rappels ne sont pas activés.'); return; }
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') { pushEtat = perm === 'denied' ? 'bloque' : 'inactif'; draw(); return toast('Rappels non autorisés.'); }
+  const reg = await navigator.serviceWorker.ready, cle = await rpc('vapid_public', {});
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(cle) });
+  await pushEnvoyer(sub); pushEtat = 'actif'; draw();
+  try { await pushEssai(); toast('Rappels activés ✓ Une notification d’essai arrive.'); } catch (e) { toast('Rappels activés ✓'); }
+}
+async function pushCouper() {
+  const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+  if (sub) { try { await rpc('joueur_push_off', { p_code: code, p_endpoint: sub.endpoint }); } catch (e) { /* */ } await sub.unsubscribe(); }
+  pushEtat = 'inactif'; draw(); toast('Rappels désactivés');
+}
+function carteRappels(court) {
+  const e = pushEtat;
+  if (e === 'inconnu') return '';
+  if (e === 'actif') return court ? '' : '<div class="card"><b>Rappels</b><p style="font-size:14px"><span class="ok">✓ Activés sur ce téléphone</span><br>Tu es prévenu le matin pour le bien-être et après la séance pour le RPE.</p><div style="display:flex;gap:8px"><button class="btn g" style="flex:1" data-act="push-essai">Tester</button><button class="btn g" style="flex:1" data-act="push-off">Désactiver</button></div></div>';
+  if (e === 'ios-ecran') return '<div class="card todo"><b>Recevoir les rappels</b><p style="font-size:14px">Sur iPhone, ajoute d’abord l’appli à l’écran d’accueil : bouton Partager de Safari › « Sur l’écran d’accueil ». Ouvre-la ensuite depuis l’icône TMB Suivi et active les rappels.</p></div>';
+  if (e === 'non') return court ? '' : '<div class="card"><b>Rappels</b><p style="font-size:14px">Ce téléphone ou ce navigateur ne permet pas les rappels. Sur iPhone, il faut iOS 16.4 ou plus récent.</p></div>';
+  if (e === 'bloque') return '<div class="card"><b>Rappels bloqués</b><p style="font-size:14px">Les notifications sont refusées pour TMB Suivi. Autorise-les dans les réglages du téléphone (Notifications › TMB Suivi), puis reviens ici.</p></div>';
+  return '<div class="card todo"><b>Recevoir les rappels</b><p style="font-size:14px">Une notification le matin pour le bien-être et après chaque séance pour le RPE.</p><button class="btn w" data-act="push-on">Activer les rappels</button></div>';
+}
+if (PUSH_OK) { navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('message', ev => { if (ev.data === 'a-repondre' && D) { tab = 'repondre'; vue = null; draw(); } }); }
+if (/[?&]r=1/.test(location.search)) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* */ } }
 const toast = t => { const m = document.createElement('div'); m.className = 'msg'; m.textContent = t; document.body.appendChild(m); setTimeout(() => m.remove(), 2600); };
 
 /* ---------- état ---------- */
-let D = null, tab = 'planning', jour = null, vue = null, semOff = 0, mode = 'liste';
+let D = null, tab = /[?&]r=1/.test(location.search) ? 'repondre' : 'planning', jour = null, vue = null, semOff = 0, mode = 'liste';
 try { mode = localStorage.getItem('tmb-mode') || 'liste'; } catch (e) { /* */ }
 const isoWeek = s => { const x = d(s); const t = new Date(x.getFullYear(), x.getMonth(), x.getDate() + 3 - (x.getDay() + 6) % 7); const w1 = new Date(t.getFullYear(), 0, 4); return 1 + Math.round(((t - w1) / 864e5 - 3 + (w1.getDay() + 6) % 7) / 7); }; // vue = {type:'rpe', s} | {type:'wellness'}
 const nowMin = () => { const t = D.maintenant.split('T')[1] || '00:00'; return +t.slice(0, 2) * 60 + +t.slice(3, 5); };
@@ -188,6 +234,7 @@ async function charger() {
   try { D = await rpc('joueur_moi', { p_code: code }); }
   catch (e) { $('#app').innerHTML = '<div class="club">TOURS MÉTROPOLE BASKET</div><h1>Oups</h1><div class="card"><p>' + esc(/code/.test(e.message) ? 'Ce lien n’est plus valable. Demande un nouveau lien à ton préparateur.' : e.message) + '</p><button class="btn w" id="re">Réessayer</button></div>'; $('#re').onclick = charger; return; }
   jour = jour || D.aujourdhui; draw();
+  if (pushEtat === 'inconnu' || pushEtat === 'actif') { await pushVoir(); draw(); }
 }
 
 function draw() {
@@ -261,7 +308,7 @@ function drawWellness(app, bandeau) {
 }
 function drawRepondre(app, bandeau) {
   const l = aFaire();
-  app.innerHTML = bandeau + '<div class="club">Questionnaires en attente</div><h1>À répondre</h1>' + (l.length ? l.map(x => x.type === 'wellness'
+  app.innerHTML = bandeau + '<div class="club">Questionnaires en attente</div><h1>À répondre</h1>' + carteRappels(true) + (l.length ? l.map(x => x.type === 'wellness'
     ? '<div class="card todo"><b>Bien-être du matin</b><p>Aujourd’hui · ' + QS().length + ' questions, 20 secondes' + (D.reglages.wellness_avant ? ', avant ' + esc(D.reglages.wellness_avant.slice(0, 5).replace(':', 'h')) : '') + '.</p><button class="btn" data-act="wellness">Remplir</button></div>'
     : '<div class="card todo"><b>RPE · ' + esc(x.s.titre) + '</b><p>' + esc(fmt(x.s.jour)) + ' à ' + hm(x.s.debut) + (x.s.lieu ? ' · ' + esc(x.s.lieu) : '') + '<br>À noter jusqu’au ' + esc(fmt(addJ(x.s.jour, D.reglages.rpe_delai_jours || 2))) + '</p><button class="btn" data-act="rpe" data-id="' + esc(x.s.id) + '">Noter ma séance</button></div>').join('')
     : '<div class="card"><span class="ok">✓ Tout est à jour, merci !</span></div>');
@@ -280,7 +327,7 @@ function drawReponses(app, bandeau) {
     '<div class="card"><h2 style="margin-top:0">RPE des séances</h2>' + (r.length ? '<table><tr><th>Séance</th><th>Jour</th><th>RPE</th></tr>' + r.map(s => '<tr><td>' + esc(s.titre) + '</td><td>' + esc(fmt(s.jour)) + '</td><td><b>' + s.mon_rpe + '</b></td></tr>').join('') + '</table>' : '<p class="empty">Pas encore de RPE.</p>') + '</div>';
 }
 function drawAide(app, bandeau) {
-  app.innerHTML = bandeau + '<h1>Aide</h1><div class="card"><b>Installer sur ton téléphone</b><p style="font-size:14px">iPhone : bouton Partager de Safari → « Sur l’écran d’accueil ».<br>Android : menu ⋮ de Chrome → « Ajouter à l’écran d’accueil ».</p></div><div class="card"><b>Le RPE</b><p style="font-size:14px">Environ 30 minutes après la séance, note l’effort de toute la séance de 0 (repos) à 10 (maximal). Sois honnête : il n’y a pas de bonne ou de mauvaise note.</p></div><div class="card"><b>Le bien-être</b><p style="font-size:14px">Le matin, 1 = mauvais, 5 = très bien. Si tu as mal quelque part, signale-le dans « Douleurs » : courbature, douleur ou blessure, où et à quelle intensité. Le staff est prévenu. Tu peux corriger ta réponse dans la journée.</p></div><div class="card"><b>Tes données</b><p style="font-size:14px">Seul le staff les voit. Pour les consulter ou les effacer, demande à ton préparateur.</p></div>';
+  app.innerHTML = bandeau + '<h1>Aide</h1>' + carteRappels(false) + '<div class="card"><b>Installer sur ton téléphone</b><p style="font-size:14px">iPhone : bouton Partager de Safari → « Sur l’écran d’accueil ».<br>Android : menu ⋮ de Chrome → « Ajouter à l’écran d’accueil ».</p></div><div class="card"><b>Le RPE</b><p style="font-size:14px">Environ 30 minutes après la séance, note l’effort de toute la séance de 0 (repos) à 10 (maximal). Sois honnête : il n’y a pas de bonne ou de mauvaise note.</p></div><div class="card"><b>Le bien-être</b><p style="font-size:14px">Le matin, 1 = mauvais, 5 = très bien. Si tu as mal quelque part, signale-le dans « Douleurs » : courbature, douleur ou blessure, où et à quelle intensité. Le staff est prévenu. Tu peux corriger ta réponse dans la journée.</p></div><div class="card"><b>Tes données</b><p style="font-size:14px">Seul le staff les voit. Pour les consulter ou les effacer, demande à ton préparateur.</p></div>';
 }
 
 document.addEventListener('click', async ev => {
@@ -292,6 +339,9 @@ document.addEventListener('click', async ev => {
   else if (a === 'mode') { mode = b.dataset.v; try { localStorage.setItem('tmb-mode', mode); } catch (e) { /* */ } draw(); }
   else if (a === 'rpe') { const s = D.seances.find(x => x.id === b.dataset.id); if (s) { vue = { type: 'rpe', s, v: null }; draw(); scrollTo(0, 0); } }
   else if (a === 'detail') { const s = D.seances.find(x => x.id === b.dataset.id); if (s) { vue = { type: 'detail', s }; draw(); scrollTo(0, 0); } }
+  else if (a === 'push-on') { b.disabled = true; try { await pushActiver(); } catch (e) { toast('Activation impossible : ' + e.message); b.disabled = false; } }
+  else if (a === 'push-off') { try { await pushCouper(); } catch (e) { toast(e.message); } }
+  else if (a === 'push-essai') { b.disabled = true; try { const n = await pushEssai(); toast(n ? 'Notification d’essai envoyée' : 'Aucun téléphone inscrit : réactive les rappels.'); } catch (e) { toast(e.message); } b.disabled = false; }
   else if (a === 'note') { vue.v = +b.dataset.v; draw(); }
   else if (a === 'wellness') { const w = wellnessDuJour(), an = w ? wAns(w) : {}, A = {}; QS().forEach(([k]) => { if (an[k]) A[k] = +an[k]; }); vue = { type: 'wellness', w: { a: A, h: w ? w.heures_sommeil : null, r: '', d: w ? (w.douleurs || []).map(z => ({ type: +z.type, zone: z.zone || '', int: z.intensite })) : [] } }; draw(); scrollTo(0, 0); }
   else if (a === 'q') { lire(); vue.w.a[b.dataset.k] = vue.w.a[b.dataset.k] === +b.dataset.v ? undefined : +b.dataset.v; draw(); }
