@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TMB Staff">
+<meta name="theme-color" content="#F1F2F5">
+<title>TMB Staff</title>
+<link rel="apple-touch-icon" href="../icone-180.png">
+<link rel="icon" href="../icone-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<script src="../corps.js"></script>
+<script>try{var t=localStorage.getItem('tmb-theme');if(t)document.documentElement.classList.add(t);}catch(e){}</script>
+<style>
+:root{color-scheme:light;--bg:#F1F2F5;--panel:#fff;--card:#F7F8FA;--soft:#F7F8FA;--line:#E1E4EA;--txt:#1F2937;--mid:#6B7686;--low:#9CA3AF;--faint:#9CA3AF;--acc:#EF7D22;--acc-soft:#FDE4C8;--sel-txt:#9A4A0C;--ink:#14161A;--vert:#2E9E6E;--green:#2E9E6E;--vert-soft:#DCF3E7;--red:#E5242C;--tagbg:#14161A;--todo:#FDE4C8;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06)}
+html.sombre{color-scheme:dark;--bg:#0A0A0C;--panel:#17181B;--card:#1D1E22;--soft:#1D1E22;--line:#2A2B30;--txt:#E7E7EA;--mid:#9A9CA3;--low:#6B6D74;--faint:#6B6D74;--acc:#F0914A;--acc-soft:#3A2614;--sel-txt:#F6B985;--ink:#F2F2F5;--vert:#3DB885;--green:#3DB885;--vert-soft:#16301F;--tagbg:#EF7D22;--todo:#3A2614}
+@media (prefers-color-scheme:dark){html:not(.clair){color-scheme:dark;--bg:#0A0A0C;--panel:#17181B;--card:#1D1E22;--soft:#1D1E22;--line:#2A2B30;--txt:#E7E7EA;--mid:#9A9CA3;--low:#6B6D74;--faint:#6B6D74;--acc:#F0914A;--acc-soft:#3A2614;--sel-txt:#F6B985;--ink:#F2F2F5;--vert:#3DB885;--green:#3DB885;--vert-soft:#16301F;--tagbg:#EF7D22;--todo:#3A2614}}
+
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom));min-height:100vh}
+h1{font:800 30px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:4px 0 12px;letter-spacing:.01em}
+h2{font:800 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 8px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.top small{display:block;font-size:12px;color:var(--mid);font-weight:600;letter-spacing:.04em}
+.top b{font:800 18px 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.grow{flex:1}
+.rond{width:38px;height:38px;border-radius:50%;background:var(--panel);box-shadow:var(--shadow);display:grid;place-items:center;font-weight:700}
+.card{background:var(--panel);border-radius:18px;padding:14px;box-shadow:var(--shadow);margin-bottom:10px}
+.seg{display:flex;gap:2px;background:var(--panel);border-radius:999px;padding:4px;box-shadow:var(--shadow);margin-bottom:12px}
+.seg button{flex:1;height:36px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mid)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.nav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.nav .t{flex:1;text-align:center;font-weight:700}
+.btn{height:46px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;padding:0 18px}
+.btn.g{background:var(--card);color:var(--txt)}
+.btn.w{width:100%}
+.btn:disabled{opacity:.45}
+.f{display:block;margin-bottom:10px}
+.f span{display:block;font-size:13px;color:var(--mid);font-weight:600;margin-bottom:4px}
+.f input,.f textarea{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px}
+.f textarea{height:70px;padding:10px 12px}
+.hint{font-size:13px;color:var(--mid)}
+.err{color:var(--red);font-size:14px;margin:6px 0}
+.ses{display:flex;gap:10px;align-items:stretch;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ses:last-child{border-bottom:0}
+.ses i{width:5px;border-radius:3px;flex:none}
+.ses .h{font-weight:700;width:96px;flex:none;font-size:14px}
+.ses .n{font-weight:700}
+.ses .s{font-size:13px;color:var(--mid)}
+.jt{font:800 16px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--mid);margin:14px 2px 6px}
+.pl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.pl:last-child{border-bottom:0}
+.num{width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.pl .nm{font-weight:700}
+.pl .s{font-size:12.5px;color:var(--mid)}
+.sc{min-width:42px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px;padding:0 6px}
+.chip{display:inline-block;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700;margin:2px 3px 0 0;background:var(--card);border-left:4px solid var(--c,#999)}
+.tag{display:inline-block;border-radius:8px;padding:2px 7px;font-size:12px;font-weight:700;background:var(--card);color:var(--mid)}
+.tag.ok{background:var(--vert-soft);color:var(--vert)}
+.q{margin-bottom:14px}
+.q b{display:block;font:800 17px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:6px}
+.q5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.q5 button{border-radius:12px;background:var(--card);padding:8px 2px;font-size:11px;color:var(--mid);line-height:1.15}
+.q5 button span{display:block;font:800 19px 'Barlow Condensed',sans-serif;color:var(--txt)}
+.q5 button.on,.q5 button.on span{color:#fff}
+.r11{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}
+.r11 button{height:38px;border-radius:9px;font:800 16px 'Barlow Condensed',sans-serif;color:#1C1C1E;opacity:.55}
+.r11 button.on{opacity:1;outline:3px solid var(--ink);outline-offset:-3px}
+.dtypes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0}
+.dtypes button{border-radius:12px;background:var(--card);height:40px;font-weight:700;font-size:13px}
+.dcard{border:2px solid var(--acc);border-radius:14px;padding:10px;margin-top:8px}
+.corpsbox{max-width:230px;margin:6px auto 4px}.corpsbox [data-z]{cursor:pointer}
+html.sombre{--zone:#3A3B41;--zone-line:#26272B}@media (prefers-color-scheme:dark){html:not(.clair){--zone:#3A3B41;--zone-line:#26272B}}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;color:var(--mid);text-transform:uppercase;letter-spacing:.04em;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.c{text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.kpi{background:var(--panel);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+.kpi small{display:block;font-size:12px;color:var(--mid);font-weight:600}
+.kpi b{font:800 28px/1.1 'Barlow Condensed',sans-serif}
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--panel) 86%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(15,25,45,.18);z-index:20}
+.dock[hidden]{display:none}
+.dock button{width:84px;height:54px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mid);font-size:11px;font-weight:700}
+.dock button.on{background:var(--acc-soft);color:var(--sel-txt)}
+.dock svg{width:22px;height:22px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.modal>div{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:600;z-index:60;font-size:14px}
+.demo{background:#FFF8D6;color:#5A4A00;font-size:12px;text-align:center;padding:4px;border-radius:10px;margin-bottom:8px}
+@media (min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.modal>div{border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="dock" id="dock" hidden>
+<button data-tab="planning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Planning</button>
+<button data-tab="forme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>Forme</button>
+<button data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/></svg>Stats</button>
+</nav>
+<script>
+'use strict';
+const BASE = 'https://fnczmpjfzkskimqawimw.supabase.co';
+const CLE = 'sb_publishable_wBtX6L6flBzda526Goez7g_sm6WDIXE';
+const SKEY = 'tmb-staff-session';
+const ICI = location.origin + location.pathname;
+const DEMO = /demo/.test(location.hash);
+const app = document.getElementById('app'), dock = document.getElementById('dock');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const auj = () => iso(new Date());
+const addD = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return iso(d); };
+const fmt = (s, long) => new Date(s + 'T12:00:00').toLocaleDateString('fr-FR', long ? { weekday: 'long', day: 'numeric', month: 'long' } : { weekday: 'short', day: 'numeric', month: 'short' });
+const hm = m => Math.floor(m / 60) + 'h' + (m % 60 ? pad(m % 60) : '');
+const num1 = v => v == null ? '—' : (Math.round(v * 10) / 10).toString().replace('.', ',');
+const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); };
+const W5 = ['', '#E5242C', '#F28C28', '#F5C518', '#8CC152', '#1E9E50'];
+const CRC = ['#E8F5E9', '#C8E6C9', '#A5D6A7', '#DCEFA0', '#FFF59D', '#FFE082', '#FFCC80', '#FFAB91', '#FF8A65', '#F4511E', '#C62828'];
+const DOUL = [[1, 'Gêne', '#F5C518', 'ça tire, ça gêne un peu'], [2, 'Douleur', '#F28C28', 'ça fait mal, ça gêne le mouvement'], [3, 'Blessure', '#E5242C', 'impossible de jouer normalement']];
+const QDEF = [['sommeil', 'Sommeil', ['Très mauvais', 'Mauvais', 'Moyen', 'Bon', 'Excellent']], ['fatigue', 'Fatigue', ['Épuisé', 'Fatigué', 'Normal', 'Frais', 'Très frais']], ['courbatures', 'Courbatures', ['Très fortes', 'Fortes', 'Modérées', 'Légères', 'Aucune']], ['stress', 'Stress', ['Très stressé', 'Stressé', 'Normal', 'Détendu', 'Très détendu']]];
+const CHOIX = ['Très mauvais', 'Mauvais', 'Moyen', 'Bon', 'Très bon'];
+
+let me = null, D = null, tab = 'planning', jour = auj(), vueP = '1', periode = 7, edit = null;
+const peutSaisir = () => me && me.role !== 'lecture';
+
+/* ---------- session ---------- */
+const sess = () => { try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { return null; } };
+const keep = s => { try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) { /* */ } };
+async function call(path, opt) {
+  let r; try { r = await fetch(BASE + path, opt); } catch (e) { throw new Error('base en ligne injoignable (connexion internet ?)'); }
+  const t = await r.text(); let b = null; try { b = t ? JSON.parse(t) : null; } catch (e) { b = t; }
+  if (!r.ok) { const e = new Error(String(b && (b.msg || b.message || b.error_description || b.error) || 'erreur ' + r.status)); e.status = r.status; e.code = b && (b.error_code || b.code); throw e; }
+  return b;
+}
+const garder = b => { const s = { access_token: b.access_token, refresh_token: b.refresh_token, expires_at: b.expires_at || Date.now() / 1000 + (b.expires_in || 3600), email: b.user && b.user.email }; keep(s); return s; };
+async function jeton() {
+  let s = sess(); if (!s) throw new Error('connexion nécessaire');
+  if (s.expires_at - Date.now() / 1000 < 60) { try { s = garder(await call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', headers: { apikey: CLE, 'Content-Type': 'application/json' }, body: JSON.stringify({ refresh_token: s.refresh_token }) })); } catch (e) { keep(null); throw new Error('session expirée : reconnecte-toi'); } }
+  return s.access_token;
+}
+async function rest(method, path, body, prefer) {
+  if (DEMO) return demoRest(method, path, body);
+  const h = { apikey: CLE, Authorization: 'Bearer ' + await jeton(), 'Content-Type': 'application/json' }; if (prefer) h.Prefer = prefer;
+  return call('/rest/v1/' + path, { method, headers: h, body: body == null ? undefined : JSON.stringify(body) });
+}
+
+/* ---------- données ---------- */
+async function charger() {
+  const de = addD(auj(), -35), a = addD(auj(), 35);
+  const [seances, joueurs, reg, wellness, rpe] = await Promise.all([
+    rest('GET', 'seances?select=*&jour=gte.' + de + '&jour=lte.' + a + '&order=jour,debut'),
+    rest('GET', 'joueurs?select=id,prenom,nom,numero,actif&actif=is.true'),
+    rest('GET', 'reglages?select=*&id=eq.1'),
+    rest('GET', 'wellness?select=*&jour=gte.' + de),
+    rest('GET', 'rpe?select=*&saisi_le=gte.' + addD(auj(), -60) + 'T00:00:00Z')]);
+  joueurs.sort((x, y) => (+x.numero || 99) - (+y.numero || 99) || (x.prenom || '').localeCompare(y.prenom || ''));
+  D = { seances, joueurs, reg: reg[0] || {}, wellness, rpe };
+}
+const QS = () => { const q = D.reg.questions; return Array.isArray(q) && q.length ? q.map(x => [String(x.id), String(x.nom || ''), [0, 1, 2, 3, 4].map(i => (x.choix || [])[i] || CHOIX[i])]) : QDEF; };
+const pn = j => j ? [j.prenom, j.nom].filter(Boolean).join(' ') : '?';
+const jById = id => D.joueurs.find(j => j.id === id);
+const wDe = (pid, d) => D.wellness.find(w => w.joueur_id === pid && String(w.jour).slice(0, 10) === d);
+const rep = w => w && w.reponses && Object.keys(w.reponses).length ? w.reponses : w ? { sommeil: w.sommeil, fatigue: w.fatigue, courbatures: w.courbatures, stress: w.stress } : {};
+const score = w => { if (!w) return null; const r = rep(w), v = QS().map(([k]) => +r[k]).filter(x => x >= 1 && x <= 5); return v.length === QS().length ? v.reduce((a, b) => a + b, 0) : null; };
+const scoreCol = sc => { const r = sc / (5 * QS().length); return r >= 0.8 ? '#1E9E50' : r >= 0.6 ? '#C98A00' : '#E5242C'; };
+const rpeDe = (sid, pid) => D.rpe.find(r => r.seance_id === sid && r.joueur_id === pid);
+const seancesDu = d => D.seances.filter(s => String(s.jour).slice(0, 10) === d).sort((a, b) => a.debut - b.debut);
+const demandeRpe = (s, pid) => s.rpe_demande && (s.joueurs || []).includes(pid) && !(s.sans_rpe || []).includes(pid);
+const dNom = t => (DOUL.find(x => x[0] === +t) || [0, '?'])[1];
+const dCol = t => (DOUL.find(x => x[0] === +t) || [0, '', '#999'])[2];
+const dChips = l => (l || []).map(x => '<span class="chip" style="--c:' + dCol(x.type) + '">' + esc(dNom(x.type)) + (x.zone ? ' · ' + esc(x.zone) : '') + (x.intensite != null ? ' · ' + x.intensite + '/10' : '') + '</span>').join('');
+
+/* ---------- écrans ---------- */
+function entete(titre) {
+  return (DEMO ? '<div class="demo">Mode démo : rien n’est envoyé</div>' : '') + '<div class="top"><div class="grow"><small>TOURS MÉTROPOLE BASKET · STAFF</small><b>' + esc(me ? me.nom || 'Staff' : '') + '</b> <span class="tag">' + (me && me.role === 'lecture' ? 'lecture' : me && me.role === 'staff' ? 'staff' : 'admin') + '</span></div><button class="rond" data-act="theme" aria-label="Thème">◐</button><button class="rond" data-act="compte" aria-label="Compte">⎋</button></div><h1>' + titre + '</h1>';
+}
+function draw() {
+  dock.hidden = !D; dock.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  if (!D) return;
+  app.innerHTML = tab === 'forme' ? ecranForme() : tab === 'stats' ? ecranStats() : ecranPlanning();
+}
+const navJour = (pas, txt) => '<div class="nav"><button class="rond" data-act="jour" data-n="-' + pas + '">‹</button><div class="t">' + txt + '</div><button class="rond" data-act="jour" data-n="' + pas + '">›</button>' + (jour !== auj() ? '<button class="btn g" style="height:38px" data-act="auj">Auj.</button>' : '') + '</div>';
+function ligneSeance(s) {
+  return '<div class="ses" data-act="seance" data-id="' + esc(s.id) + '"><i style="background:' + esc(s.couleur || '#EF7D22') + '"></i><div class="h">' + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</div><div class="grow"><div class="n">' + esc(s.titre) + '</div><div class="s">' + [s.lieu, (s.joueurs || []).length + ' joueur(s)'].filter(Boolean).map(esc).join(' · ') + '</div></div></div>';
+}
+function ecranPlanning() {
+  const seg = '<div class="seg"><button data-act="vueP" data-v="1" class="' + (vueP === '1' ? 'on' : '') + '">1 jour</button><button data-act="vueP" data-v="7" class="' + (vueP === '7' ? 'on' : '') + '">7 jours</button></div>';
+  if (vueP === '1') { const l = seancesDu(jour); return entete('Planning') + seg + navJour(1, (jour === auj() ? 'Aujourd’hui · ' : '') + fmt(jour, true)) + '<div class="card">' + (l.length ? l.map(ligneSeance).join('') : '<p class="hint">Pas de séance ce jour-là.</p>') + '</div>'; }
+  let h = ''; for (let i = 0; i < 7; i++) { const d = addD(jour, i), l = seancesDu(d); h += '<div class="jt">' + fmt(d, true) + '</div><div class="card">' + (l.length ? l.map(ligneSeance).join('') : '<p class="hint" style="margin:0">Repos</p>') + '</div>'; }
+  return entete('Planning') + seg + navJour(7, fmt(jour) + ' → ' + fmt(addD(jour, 6))) + h + '<p class="hint">Le planning est modifié depuis l’appli Prépa du Mac. Il s’affiche ici après sa synchro.</p>';
+}
+function ecranForme() {
+  const ses = seancesDu(jour);
+  const rows = D.joueurs.map(j => {
+    const w = wDe(j.id, jour), sc = score(w), dem = ses.filter(s => demandeRpe(s, j.id)), faits = dem.filter(s => rpeDe(s.id, j.id));
+    return '<div class="pl" data-act="joueur" data-id="' + esc(j.id) + '"><div class="num">' + esc(j.numero || '·') + '</div><div class="grow"><div class="nm">' + esc(pn(j)) + '</div><div class="s">' + (w ? (w.source === 'staff' ? 'saisi par le staff' : 'répondu') + (w.heures_sommeil != null ? ' · nuit ' + num1(+w.heures_sommeil) + ' h' : '') : 'bien-être : pas de réponse') + (dem.length ? ' · RPE ' + faits.length + '/' + dem.length : '') + '</div>' + dChips(w && w.douleurs) + '</div>' + (sc == null ? '<span class="tag">—</span>' : '<span class="sc" style="background:' + scoreCol(sc) + '">' + sc + '</span>') + '</div>';
+  }).join('');
+  const nb = D.joueurs.filter(j => wDe(j.id, jour)).length;
+  return entete('Forme') + navJour(1, (jour === auj() ? 'Aujourd’hui · ' : '') + fmt(jour, true)) + '<div class="card"><div class="hint" style="margin-bottom:4px">' + nb + '/' + D.joueurs.length + ' bien-être · score sur ' + 5 * QS().length + (peutSaisir() ? ' · touche un joueur pour saisir à sa place' : ' · touche un joueur pour le détail') + '</div>' + rows + '</div>';
+}
+function ecranStats() {
+  const de = addD(auj(), -(periode - 1)), js = D.joueurs;
+  const seg = '<div class="seg">' + [[7, '7 jours'], [14, '14 jours'], [28, '4 semaines']].map(([v, n]) => '<button data-act="per" data-v="' + v + '" class="' + (periode === v ? 'on' : '') + '">' + n + '</button>').join('') + '</div>';
+  const sesP = D.seances.filter(s => String(s.jour).slice(0, 10) >= de && String(s.jour).slice(0, 10) <= auj());
+  const rows = js.map(j => {
+    const ws = D.wellness.filter(w => w.joueur_id === j.id && String(w.jour).slice(0, 10) >= de), scs = ws.map(score).filter(x => x != null);
+    let charge = 0, rs = []; sesP.forEach(s => { const r = rpeDe(s.id, j.id); if (r) { charge += r.rpe * (r.minutes || s.duree); rs.push(r.rpe); } });
+    const dl = ws.flatMap(w => w.douleurs || []);
+    return { j, n: ws.length, moy: scs.length ? scs.reduce((a, b) => a + b, 0) / scs.length : null, charge, rpe: rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : null, nr: rs.length, dl };
+  });
+  const tot = rows.reduce((a, r) => a + r.n, 0), m = rows.filter(r => r.moy != null), dls = rows.flatMap(r => r.dl);
+  const kp = '<div class="kpis"><div class="kpi"><small>Réponses bien-être</small><b>' + Math.round(tot / Math.max(1, periode * js.length) * 100) + ' %</b></div><div class="kpi"><small>Score moyen équipe</small><b>' + num1(m.length ? m.reduce((a, r) => a + r.moy, 0) / m.length : null) + '</b> <span class="hint">/ ' + 5 * QS().length + '</span></div><div class="kpi"><small>Douleurs signalées</small><b>' + dls.length + '</b></div><div class="kpi"><small>Charge équipe</small><b>' + Math.round(rows.reduce((a, r) => a + r.charge, 0)).toLocaleString('fr-FR') + '</b> <span class="hint">UA</span></div></div>';
+  const tb = '<div class="card" style="overflow-x:auto"><table><thead><tr><th>Joueur</th><th class="c">Bien-être</th><th class="c">Score</th><th class="c">RPE moy.</th><th class="c">Charge</th><th>Douleurs</th></tr></thead><tbody>' + rows.map(r => '<tr data-act="joueur" data-id="' + esc(r.j.id) + '" style="cursor:pointer"><td><b>' + esc(pn(r.j)) + '</b></td><td class="c">' + r.n + '/' + periode + '</td><td class="c">' + (r.moy == null ? '—' : '<b style="color:' + scoreCol(r.moy) + '">' + num1(r.moy) + '</b>') + '</td><td class="c">' + num1(r.rpe) + '</td><td class="c">' + Math.round(r.charge) + '</td><td>' + (r.dl.length ? '<b style="color:' + dCol(Math.max(...r.dl.map(x => +x.type))) + '">' + r.dl.length + '</b> <span class="hint">' + esc(r.dl[r.dl.length - 1].zone || '') + '</span>' : '<span class="hint">—</span>') + '</td></tr>').join('') + '</tbody></table></div>';
+  return entete('Stats') + seg + kp + tb + '<p class="hint">Charge = RPE × minutes des séances notées (UA), du ' + fmt(de) + ' à aujourd’hui. Les stats détaillées (ACWR, monotonie…) restent dans l’appli Prépa du Mac.</p>';
+}
+
+/* ---------- fiches ---------- */
+function ouvrir(html) { fermer(); const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal'; m.innerHTML = '<div>' + html + '</div>'; document.body.appendChild(m); }
+function fermer() { const m = document.getElementById('modal'); if (m) m.remove(); }
+function ficheSeance(id) {
+  const s = D.seances.find(x => x.id === id); if (!s) return;
+  const js = (s.joueurs || []).map(jById).filter(Boolean);
+  ouvrir('<div class="top"><div class="grow"><small>' + esc(fmt(String(s.jour).slice(0, 10), true)) + ' · ' + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</small><b>' + esc(s.titre) + '</b></div><button class="rond" data-act="fermer">✕</button></div>' +
+    '<div class="card">' + (s.lieu ? '<p><b>Lieu :</b> ' + esc(s.lieu) + (s.adresse ? '<br><span class="hint">' + esc(s.adresse) + '</span>' : '') + '</p>' : '') + (s.infos ? '<p style="white-space:pre-wrap">' + esc(s.infos) + '</p>' : '') +
+    '<p><b>Joueurs (' + js.length + ') :</b></p>' + js.map(j => { const r = rpeDe(s.id, j.id); return '<div class="pl" data-act="joueur" data-id="' + esc(j.id) + '" data-d="' + String(s.jour).slice(0, 10) + '"><div class="num">' + esc(j.numero || '·') + '</div><div class="grow nm">' + esc(pn(j)) + '</div>' + (!demandeRpe(s, j.id) ? '<span class="tag">pas de RPE</span>' : r ? '<span class="tag ok">RPE ' + r.rpe + (r.source === 'staff' ? ' · staff' : '') + '</span>' : '<span class="tag">RPE à noter</span>') + '</div>'; }).join('') + '</div>');
+}
+function ficheJoueur(pid, d) {
+  const j = jById(pid); if (!j) return; d = d || jour;
+  const w = wDe(pid, d), r = rep(w);
+  edit = { pid, d, a: {}, h: w && w.heures_sommeil != null ? String(w.heures_sommeil).replace('.', ',') : '', rem: w ? w.remarque || '' : '', dl: w ? (w.douleurs || []).map(x => Object.assign({}, x)) : [], vue: 'face', rpe: {} };
+  QS().forEach(([k]) => { if (+r[k] >= 1) edit.a[k] = +r[k]; });
+  seancesDu(d).filter(s => demandeRpe(s, pid)).forEach(s => { const x = rpeDe(s.id, pid); edit.rpe[s.id] = x ? x.rpe : null; });
+  dessinerFiche();
+}
+function dessinerFiche() {
+  const e = edit, j = jById(e.pid), w = wDe(e.pid, e.d), ro = !peutSaisir(), dis = ro ? ' disabled' : '';
+  const qs = QS().map(([k, n, labs]) => '<div class="q"><b>' + esc(n) + '</b><div class="q5">' + labs.map((l, i) => '<button data-act="fq" data-k="' + esc(k) + '" data-v="' + (i + 1) + '" class="' + (e.a[k] === i + 1 ? 'on' : '') + '" style="' + (e.a[k] === i + 1 ? 'background:' + W5[i + 1] : '') + '"' + dis + '><span>' + (i + 1) + '</span>' + esc(l) + '</button>').join('') + '</div></div>').join('');
+  const vals = {}; e.dl.forEach(x => { if (x.zid) vals[x.zid] = x.intensite == null ? 1 : x.intensite; });
+  const dl = D.reg.douleurs === false ? '' : '<div class="q"><b>Gêne ou douleur</b>' + (ro ? '' : '<div class="hint" style="margin:-4px 0 8px">Touche la zone sur le corps (encore une fois pour l’enlever).</div>') +
+    '<div class="seg" style="box-shadow:none;background:var(--card)"><button data-act="fvue" data-v="face" class="' + (e.vue === 'face' ? 'on' : '') + '">Face</button><button data-act="fvue" data-v="dos" class="' + (e.vue === 'dos' ? 'on' : '') + '">Dos</button></div>' +
+    '<div class="corpsbox"' + (ro ? ' style="pointer-events:none"' : '') + '>' + (window.CORPS ? CORPS.corps(e.vue, vals, { labels: 1 }) : '') + '</div>' +
+    e.dl.map((x, i) => '<div class="dcard"><div style="display:flex;align-items:center"><b class="grow" style="margin:0">' + esc(x.zone || 'Zone') + '</b>' + (ro ? '' : '<button class="btn g" style="height:32px;font-size:13px" data-act="fdel" data-i="' + i + '">Retirer</button>') + '</div><div class="dtypes">' + DOUL.map(([t, n, c]) => '<button data-act="ftype" data-i="' + i + '" data-v="' + t + '" style="' + (+x.type === t ? 'background:' + c + ';color:' + (t === 1 ? '#1C1C1E' : '#fff') : '') + '"' + dis + '>' + n + '</button>').join('') + '</div><div class="hint">Intensité : <b>' + (x.intensite == null ? '—' : x.intensite + ' / 10') + '</b></div><div class="r11" style="margin-top:4px">' + CRC.map((c, k) => '<button data-act="fint" data-i="' + i + '" data-v="' + k + '" class="' + (+x.intensite === k ? 'on' : '') + '" style="background:' + c + '"' + dis + '>' + k + '</button>').join('') + '</div></div>').join('') + '</div>';
+  const ses = seancesDu(e.d).filter(s => demandeRpe(s, e.pid));
+  const rp = ses.length ? '<div class="card"><h2>RPE des séances</h2>' + ses.map(s => { const x = rpeDe(s.id, e.pid); return '<div class="q"><b style="font-size:15px">' + esc(s.titre) + ' · ' + hm(s.debut) + '</b><div class="hint" style="margin-bottom:4px">' + (x ? 'noté ' + x.rpe + (x.source === 'staff' ? ' par le staff' : ' par le joueur') : 'pas encore noté') + '</div><div class="r11">' + CRC.map((c, k) => '<button data-act="frpe" data-s="' + esc(s.id) + '" data-v="' + k + '" class="' + (e.rpe[s.id] === k ? 'on' : '') + '" style="background:' + c + '"' + dis + '>' + k + '</button>').join('') + '</div></div>'; }).join('') + '</div>' : '';
+  const autres = (D.reg.heures !== false ? '<label class="f"><span>Heures de sommeil</span><input data-f="h" inputmode="decimal" placeholder="ex. 7,5" value="' + esc(e.h) + '"' + dis + '></label>' : '') + (D.reg.remarque !== false ? '<label class="f"><span>Remarque</span><textarea data-f="rem" maxlength="500"' + dis + '>' + esc(e.rem) + '</textarea></label>' : '');
+  ouvrir('<div class="top"><div class="grow"><small>' + esc(fmt(e.d, true)) + (w ? ' · ' + (w.source === 'staff' ? 'saisi par le staff' : 'répondu par le joueur') : '') + '</small><b>' + esc(pn(j)) + '</b></div><button class="rond" data-act="fermer">✕</button></div>' +
+    (ro ? '<p class="hint">Ton compte est en lecture seule.</p>' : '<p class="hint">Tu remplis à la place du joueur (il n’avait pas son téléphone ou n’a pas répondu). Ce sera marqué « Staff ».</p>') +
+    '<div class="card"><h2>Bien-être</h2>' + qs + dl + autres + '</div>' + rp +
+    (ro ? '' : '<button class="btn w" data-act="fok">Enregistrer</button>'));
+}
+async function enregistrer() {
+  const e = edit, n = QS().filter(([k]) => e.a[k]).length, now = new Date().toISOString();
+  if (n && n < QS().length) return toast('Réponds à toutes les questions du bien-être (ou à aucune).');
+  if (e.dl.some(x => x.intensite == null)) return toast('Donne l’intensité de chaque zone.');
+  const h = String(e.h || '').trim().replace(',', '.'); if (h !== '' && !(isFinite(+h) && +h >= 0 && +h <= 16)) return toast('Heures de sommeil : un nombre entre 0 et 16.');
+  const btn = document.querySelector('[data-act="fok"]'); if (btn) btn.disabled = true;
+  try {
+    if (n || e.dl.length) {
+      const a = e.a, row = { joueur_id: e.pid, jour: e.d, reponses: a, sommeil: a.sommeil || null, fatigue: a.fatigue || null, courbatures: a.courbatures || null, stress: a.stress || null, heures_sommeil: h === '' ? null : +h, remarque: String(e.rem || '').slice(0, 500) || null, douleurs: e.dl.map(x => Object.assign({ type: +x.type, zone: String(x.zone || '').slice(0, 100), intensite: +x.intensite }, x.zid ? { zid: x.zid } : {})), source: 'staff', saisi_le: now };
+      await rest('POST', 'wellness?on_conflict=joueur_id,jour', row, 'resolution=merge-duplicates,return=minimal');
+      D.wellness = D.wellness.filter(w => !(w.joueur_id === e.pid && String(w.jour).slice(0, 10) === e.d)); D.wellness.push(row);
+    }
+    for (const sid in e.rpe) {
+      const v = e.rpe[sid], cur = rpeDe(sid, e.pid); if (v == null || (cur && cur.rpe === v)) continue;
+      const row = { seance_id: sid, joueur_id: e.pid, rpe: v, source: 'staff', saisi_le: now };
+      await rest('POST', 'rpe?on_conflict=seance_id,joueur_id', row, 'resolution=merge-duplicates,return=minimal');
+      D.rpe = D.rpe.filter(r => !(r.seance_id === sid && r.joueur_id === e.pid)); D.rpe.push(row);
+    }
+    fermer(); draw(); toast('Enregistré ✓ · arrive dans le Suivi du Mac à sa synchro');
+  } catch (err) { if (btn) btn.disabled = false; toast('Impossible : ' + err.message); }
+}
+
+/* ---------- connexion ---------- */
+let modeC = 'login', msgC = '';
+function ecranConnexion() {
+  dock.hidden = true;
+  const t = { login: 'Connexion', signup: 'Créer mon compte', oubli: 'Mot de passe oublié', nouveau: 'Nouveau mot de passe' }[modeC];
+  app.innerHTML = '<div class="top"><div class="grow"><small>TOURS MÉTROPOLE BASKET</small><b>Appli staff</b></div></div><h1>' + t + '</h1><div class="card">' +
+    (modeC !== 'nouveau' ? '<label class="f"><span>E-mail</span><input id="em" type="email" autocomplete="username" value="' + esc(localStorage.getItem('tmb-staff-email') || '') + '"></label>' : '') +
+    (modeC !== 'oubli' ? '<label class="f"><span>Mot de passe' + (modeC === 'login' ? '' : ' (8 caractères minimum)') + '</span><input id="pw" type="password" autocomplete="' + (modeC === 'login' ? 'current-password' : 'new-password') + '"></label>' : '') +
+    (msgC ? '<p class="' + (/^✓/.test(msgC) ? 'hint' : 'err') + '">' + esc(msgC) + '</p>' : '') +
+    '<button class="btn w" data-act="c-go">' + { login: 'Se connecter', signup: 'Créer le compte', oubli: 'Recevoir un lien par e-mail', nouveau: 'Enregistrer' }[modeC] + '</button></div>' +
+    (modeC === 'login' ? '<button class="btn g w" data-act="c-mode" data-v="signup" style="margin-bottom:8px">Première fois ? Créer mon compte</button><button class="btn g w" data-act="c-mode" data-v="oubli">Mot de passe oublié</button>' : modeC !== 'nouveau' ? '<button class="btn g w" data-act="c-mode" data-v="login">Retour à la connexion</button>' : '') +
+    '<p class="hint" style="margin-top:14px">Le préparateur physique doit d’abord t’inviter avec ton adresse e-mail. Crée ensuite ton compte avec cette même adresse et confirme le mail reçu.</p>';
+}
+async function connexion() {
+  const em = (document.getElementById('em') || {}).value, pw = (document.getElementById('pw') || {}).value;
+  if (em) try { localStorage.setItem('tmb-staff-email', em.trim()); } catch (e) { /* */ }
+  const H = { apikey: CLE, 'Content-Type': 'application/json' };
+  msgC = '';
+  try {
+    if (modeC === 'login') { garder(await call('/auth/v1/token?grant_type=password', { method: 'POST', headers: H, body: JSON.stringify({ email: em.trim(), password: pw }) })); return demarrer(); }
+    if (modeC === 'signup') {
+      if (!pw || pw.length < 8) { msgC = 'Mot de passe : 8 caractères minimum.'; return ecranConnexion(); }
+      const b = await call('/auth/v1/signup?redirect_to=' + encodeURIComponent(ICI), { method: 'POST', headers: H, body: JSON.stringify({ email: em.trim(), password: pw }) });
+      if (b && b.access_token) { garder(b); return demarrer(); }
+      msgC = '✓ Compte créé. Ouvre le mail de confirmation reçu, puis reviens te connecter ici.'; modeC = 'login'; return ecranConnexion();
+    }
+    if (modeC === 'oubli') { await call('/auth/v1/recover?redirect_to=' + encodeURIComponent(ICI), { method: 'POST', headers: H, body: JSON.stringify({ email: em.trim() }) }); msgC = '✓ Si ce compte existe, un lien vient de partir par e-mail.'; modeC = 'login'; return ecranConnexion(); }
+    if (modeC === 'nouveau') {
+      if (!pw || pw.length < 8) { msgC = 'Mot de passe : 8 caractères minimum.'; return ecranConnexion(); }
+      await call('/auth/v1/user', { method: 'PUT', headers: Object.assign({ Authorization: 'Bearer ' + await jeton() }, H), body: JSON.stringify({ password: pw }) });
+      toast('Mot de passe changé ✓'); return demarrer();
+    }
+  } catch (e) {
+    msgC = e.status === 400 && modeC === 'login' ? (/confirm/i.test(e.message) ? 'Confirme d’abord ton adresse avec le mail reçu.' : 'E-mail ou mot de passe incorrect.') : /registered|exists/i.test(e.message) ? 'Ce compte existe déjà : connecte-toi.' : e.message;
+    ecranConnexion();
+  }
+}
+async function demarrer() {
+  app.innerHTML = '<p class="hint" style="margin-top:40vh;text-align:center">Chargement…</p>';
+  try {
+    me = DEMO ? { nom: 'Julie', role: 'staff' } : await rest('POST', 'rpc/staff_reclamer', {});
+    if (!me) { dock.hidden = true; app.innerHTML = '<div class="top"><div class="grow"><small>TOURS MÉTROPOLE BASKET</small><b>Appli staff</b></div></div><h1>Pas encore d’accès</h1><div class="card"><p>Ton compte (<b>' + esc((sess() || {}).email || '') + '</b>) n’est pas encore autorisé.</p><p class="hint">Demande au préparateur physique de t’inviter avec cette adresse (appli Prépa › Suivi › Réglages › Comptes staff), puis touche « Réessayer ».</p><button class="btn w" data-act="retry">Réessayer</button></div><button class="btn g w" data-act="logout">Se déconnecter</button>'; return; }
+    await charger(); draw();
+  } catch (e) { if (!sess() && !DEMO) { modeC = 'login'; msgC = e.message; return ecranConnexion(); } app.innerHTML = '<div class="card"><p class="err">' + esc(e.message) + '</p><button class="btn w" data-act="retry">Réessayer</button></div>'; }
+}
+
+/* ---------- événements ---------- */
+document.addEventListener('click', async ev => {
+  const zg = ev.target.closest && ev.target.closest('.modal .corpsbox [data-z]');
+  if (zg && edit && peutSaisir()) { const id = zg.dataset.z, i = edit.dl.findIndex(x => x.zid === id); if (i >= 0) edit.dl.splice(i, 1); else { if (edit.dl.length >= 10) return toast('10 zones au maximum.'); edit.dl.push({ type: 1, zone: CORPS.nomDe(id), zid: id, intensite: null }); } return dessinerFiche(); }
+  const t = ev.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; fermer(); return draw(); }
+  if (ev.target.classList && ev.target.classList.contains('modal')) return fermer();
+  const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return; const a = b.dataset.act;
+  if (a === 'c-go') return connexion();
+  if (a === 'c-mode') { modeC = b.dataset.v; msgC = ''; return ecranConnexion(); }
+  if (a === 'retry') return demarrer();
+  if (a === 'logout' || a === 'compte') { if (a === 'compte' && !confirm('Se déconnecter ?')) return; keep(null); me = null; D = null; modeC = 'login'; msgC = ''; return ecranConnexion(); }
+  if (a === 'theme') { const h = document.documentElement, s = h.classList.contains('sombre') || (!h.classList.contains('clair') && matchMedia('(prefers-color-scheme:dark)').matches); h.classList.remove('sombre', 'clair'); h.classList.add(s ? 'clair' : 'sombre'); try { localStorage.setItem('tmb-theme', s ? 'clair' : 'sombre'); } catch (e) { /* */ } return; }
+  if (a === 'jour') { jour = addD(jour, +b.dataset.n); return draw(); }
+  if (a === 'auj') { jour = auj(); return draw(); }
+  if (a === 'vueP') { vueP = b.dataset.v; return draw(); }
+  if (a === 'per') { periode = +b.dataset.v; return draw(); }
+  if (a === 'seance') return ficheSeance(b.dataset.id);
+  if (a === 'joueur') return ficheJoueur(b.dataset.id, b.dataset.d || (tab === 'stats' ? auj() : jour));
+  if (a === 'fermer') return fermer();
+  if (!edit) return;
+  if (a === 'fq') { edit.a[b.dataset.k] = edit.a[b.dataset.k] === +b.dataset.v ? undefined : +b.dataset.v; return dessinerFiche(); }
+  if (a === 'fvue') { edit.vue = b.dataset.v; return dessinerFiche(); }
+  if (a === 'fdel') { edit.dl.splice(+b.dataset.i, 1); return dessinerFiche(); }
+  if (a === 'ftype') { edit.dl[+b.dataset.i].type = +b.dataset.v; return dessinerFiche(); }
+  if (a === 'fint') { edit.dl[+b.dataset.i].intensite = +b.dataset.v; return dessinerFiche(); }
+  if (a === 'frpe') { edit.rpe[b.dataset.s] = edit.rpe[b.dataset.s] === +b.dataset.v ? null : +b.dataset.v; return dessinerFiche(); }
+  if (a === 'fok') return enregistrer();
+});
+document.addEventListener('input', ev => { const f = ev.target.dataset && ev.target.dataset.f; if (f && edit) edit[f] = ev.target.value; });
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && document.getElementById('pw')) connexion(); });
+
+/* ---------- démo (#demo) ---------- */
+function demoRest(method, path, body) {
+  const t = auj();
+  if (!window.__demo) {
+    const js = [['j1', 'Melvyn', 'Ebonkoli', '7'], ['j2', 'Moulaye', 'Cissoko', '14'], ['j3', 'Ambroise', 'Couture', '6'], ['j4', 'Matthieu', 'Missonnier', '1']].map(([id, prenom, nom, numero]) => ({ id, prenom, nom, numero, actif: true }));
+    const ses = []; for (let i = -10; i < 10; i++) { const d = addD(t, i); ses.push({ id: 's' + i, jour: d, debut: 600, duree: 90, titre: i % 2 ? 'Musculation Collective' : 'Entraînement collectif', couleur: i % 2 ? '#EF7D22' : '#2A5BB5', lieu: 'Chambrerie', adresse: '', infos: '', joueurs: js.map(j => j.id), rpe_demande: true, sans_rpe: [] }); }
+    const well = [], rpe = []; for (let i = -10; i <= 0; i++) js.forEach((j, k) => { if ((i + k) % 3) well.push({ joueur_id: j.id, jour: addD(t, i), reponses: { sommeil: 4, fatigue: 3, courbatures: 3 + (k % 2), stress: 4 }, heures_sommeil: 7.5, douleurs: k === 1 && i === 0 ? [{ type: 2, zone: 'Genou (gauche)', zid: 'f-genou-G', intensite: 5 }] : [], source: 'joueur' }); if (i < 0 && k % 2 === 0) rpe.push({ seance_id: 's' + i, joueur_id: j.id, rpe: 5 + k, source: 'joueur' }); });
+    window.__demo = { joueurs: js, seances: ses, reglages: [{ id: 1, heures: true, remarque: true, douleurs: true, questions: [] }], wellness: well, rpe };
+  }
+  if (method === 'GET') { const k = path.split('?')[0]; return Promise.resolve(JSON.parse(JSON.stringify(window.__demo[k] || []))); }
+  return Promise.resolve(null);
+}
+
+/* ---------- démarrage ---------- */
+(function () {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('access_token')) { garder({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_in: +h.get('expires_in') || 3600 }); const typ = h.get('type'); history.replaceState(null, '', location.pathname); if (typ === 'recovery') { modeC = 'nouveau'; return ecranConnexion(); } }
+  if (h.get('error_description')) { msgC = h.get('error_description'); history.replaceState(null, '', location.pathname); }
+  if (DEMO || sess()) demarrer(); else ecranConnexion();
+})();
+</script>
+</body>
+</html>
