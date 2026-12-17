@@ -181,6 +181,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;b
 .liste-mu button{flex:none;background:var(--panel);box-shadow:var(--shadow);border-radius:14px;padding:8px 12px;text-align:left}
 .liste-mu button.on{background:var(--acc-soft)}
 .liste-mu small{display:block;font-size:11px;color:var(--mid);font-weight:600}.liste-mu b{font:800 15px/1.1 var(--cond);text-transform:uppercase}
+.optp{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--acc)}.e[data-opt]{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.3) 0 5px,transparent 5px 10px)!important;outline:1.5px dashed rgba(0,0,0,.45);outline-offset:-1.5px}
 .corpsbox{max-width:230px;margin:6px auto 4px}.corpsbox [data-z]{cursor:pointer}html.sombre{--zone:#3A3B41;--zone-line:#26272B}@media (prefers-color-scheme:dark){html:not(.clair){--zone:#3A3B41;--zone-line:#26272B}}
 </style>
 </head>
@@ -227,7 +228,7 @@ function demoData() {
   const HA = ['Halle Mon Conseil', '75 rue de la Chapelle, 37100 Tours'], CH = ['Chambrerie', '8b rue Daniel Mayer, 37100 Tours'], KI = ['Cabinet de kiné', 'Adresse du cabinet (exemple)'];
   const S = [[-2, 600, 90, 'MUSCULATION', '#E67424', CH, 6, ''], [-1, 1020, 100, 'ENT COLLECTIF', '#2A5BB5', HA, null, ''], [0, 600, 90, 'MUSCULATION', '#E67424', CH, null, ''], [0, 1020, 100, 'ENT COLLECTIF', '#2A5BB5', HA, null, 'Prévoir maillot réversible.'], [1, 540, 30, 'KINÉ · RDV PERSO', '#9B7FD4', KI, null, 'Apporte ton ordonnance et une serviette.', false], [1, 600, 75, 'ENT INDIV', '#139C8C', HA, null, ''], [1, 1050, 90, 'ENT COLLECTIF', '#2A5BB5', HA, null, ''], [3, 1200, 120, 'MATCH · ORCHIES', '#E5242C', HA, null, 'Rendez-vous salle à 18h30.']];
   return { joueur: { id: 'demo', prenom: 'Melvyn', nom: 'Ebonkoli', numero: '7', consentement: true }, aujourdhui: auj, maintenant: iso(now) + 'T' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':00', reglages: { wellness_jours: 'seance', wellness_liste: [], wellness_avant: '09:30:00', rpe_delai_jours: 2, questions: [], heures: true, remarque: true, douleurs: true, rpe_question: 'Comment as-tu trouvé la séance ?', rpe_labels: [] },
-    seances: S.map((x, i) => ({ id: 'd' + i, jour: addJ(auj, x[0]), debut: x[1], duree: x[2], titre: x[3], couleur: x[4], lieu: x[5][0], adresse: x[5][1], infos: x[7], rpe_demande: x[8] !== false, mon_rpe: x[6] })),
+    seances: S.map((x, i) => ({ id: 'd' + i, jour: addJ(auj, x[0]), debut: x[1], duree: x[2], titre: x[3], couleur: x[4], lieu: x[5][0], adresse: x[5][1], infos: x[7], rpe_demande: x[8] !== false, mon_rpe: x[6], optionnel: x[3] === 'ENT INDIV' })),
     wellness: [{ jour: addJ(auj, -1), sommeil: 4, fatigue: 3, courbatures: 3, stress: 4, heures_sommeil: 7.5 }, { jour: addJ(auj, -2), sommeil: 3, fatigue: 2, courbatures: 2, stress: 3, heures_sommeil: 6.5, douleurs: [{ type: 1, zone: 'Mollet gauche', intensite: 3 }] }] };
 }
 function demoMuscu(auj) {
@@ -393,7 +394,7 @@ function carteMu(s) {
 }
 function evsJour(j) {
   const l = D.seances.filter(s => s.jour === j).sort((a, b) => a.debut - b.debut);
-  return l.map(s => '<div class="ev"><i class="bar" style="background:' + safeColor(s.couleur) + '"></i><div style="flex:1"><div class="hd" data-act="pop" data-id="' + esc(s.id) + '"><span class="h">' + hm(s.debut) + '</span><div class="t"><b>' + esc(s.titre) + '</b><span>' + esc(s.lieu) + (s.lieu ? ' · ' : '') + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</span></div>' + noteBtn(s) + '</div>' + carteMu(s) + '</div></div>').join('') || '<div class="card" style="text-align:center;color:var(--mid)">Repos, rien de prévu.</div>';
+  return l.map(s => '<div class="ev"><i class="bar" style="background:' + safeColor(s.couleur) + '"></i><div style="flex:1"><div class="hd" data-act="pop" data-id="' + esc(s.id) + '"><span class="h">' + hm(s.debut) + '</span><div class="t"><b>' + esc(s.titre) + '</b>' + (s.optionnel ? '<em class="optp">Optionnelle · viens si tu veux</em>' : '') + '<span>' + esc(s.lieu) + (s.lieu ? ' · ' : '') + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</span></div>' + noteBtn(s) + '</div>' + carteMu(s) + '</div></div>').join('') || '<div class="card" style="text-align:center;color:var(--mid)">Repos, rien de prévu.</div>';
 }
 const titreJour = j => j === D.aujourdhui ? 'Aujourd’hui · ' + fmt(j) : j === addJ(D.aujourdhui, 1) ? 'Demain · ' + fmt(j) : fmt(j);
 const lundiDe = j => addJ(j, -((d(j).getDay() + 6) % 7));
@@ -412,7 +413,7 @@ function semaine(lundi) {
   g += '<div class="grid"><div class="dh"></div>' + days.map(x => '<div class="dh' + (x === D.aujourdhui ? ' auj' : '') + '">' + JOURS[d(x).getDay()].replace('.', '') + '<b>' + d(x).getDate() + '</b></div>').join('');
   g += '<div style="position:relative;height:' + (H1 - H0) * PX + 'px">' + Array.from({ length: H1 - H0 }, (_, i) => '<div class="hr" style="position:absolute;top:' + (i * PX - 5) + 'px;right:0">' + (H0 + i) + 'h</div>').join('') + '</div>';
   g += days.map(x => '<div class="col" style="height:' + (H1 - H0) * PX + 'px;background:repeating-linear-gradient(to bottom,transparent 0,transparent ' + (PX - 1) + 'px,var(--line) ' + (PX - 1) + 'px,var(--line) ' + PX + 'px)">' + wk.filter(s => s.jour === x).map(s => { const top = Math.max(0, (s.debut / 60 - H0) * PX), ht = Math.max(18, s.duree / 60 * PX - 2), n = exosDe(s.id).length, fait = s.mon_rpe != null || (n && valides(s.id) === n);
-    return '<button class="e" data-act="pop" data-id="' + esc(s.id) + '" style="top:' + top + 'px;height:' + ht + 'px;background:' + safeColor(s.couleur) + '">' + esc(s.titre) + '<span>' + hm(s.debut) + '</span>' + (fait ? '<i class="mk">✓</i>' : '') + '</button>'; }).join('') + '</div>').join('') + '</div></div>';
+    return '<button class="e" data-act="pop" data-id="' + esc(s.id) + '" style="top:' + top + 'px;height:' + ht + 'px;background:' + safeColor(s.couleur) + '"' + (s.optionnel ? ' data-opt="1"' : '') + '>' + esc(s.titre) + '<span>' + hm(s.debut) + (s.optionnel ? ' · option' : '') + '</span>' + (fait ? '<i class="mk">✓</i>' : '') + '</button>'; }).join('') + '</div>').join('') + '</div></div>';
   return g;
 }
 function drawPlanning(app, bandeau) {
@@ -436,7 +437,7 @@ function drawPop() {
       '<button class="btn w" style="margin-top:12px" data-act="ouvrir-mu" data-id="' + esc(s.id) + '">' + (f === n ? 'Revoir ma séance' : 'Ouvrir ma séance') + (f ? ' · ' + f + ' / ' + n : '') + '</button></div>'; }
   const rp = s.mon_rpe != null ? '<div class="card"><span class="ok">Ton RPE : ' + s.mon_rpe + ' ✓</span></div>' : (s.rpe_demande && fin(s) < 0 && s.jour >= addJ(D.aujourdhui, -(D.reglages.rpe_delai_jours || 2)) ? '<button class="btn w" data-act="rpe" data-id="' + esc(s.id) + '">Noter ma séance</button>' : '');
   p.innerHTML = '<div class="sh" role="dialog" aria-label="' + esc(s.titre) + '"><div class="poi"></div><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="retour" data-act="fpop">Fermer ✕</button></div>' +
-    '<div class="band" style="background:' + safeColor(s.couleur) + '"><b>' + esc(s.titre) + '</b>' + esc(fmt(s.jour)) + ' · ' + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</div>' +
+    '<div class="band" style="background:' + safeColor(s.couleur) + '"><b>' + esc(s.titre) + '</b>' + (s.optionnel ? '<span style="display:block;font-weight:700">Séance optionnelle : viens si tu en as envie</span>' : '') + esc(fmt(s.jour)) + ' · ' + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</div>' +
     '<div class="card"><div class="row"><span>Lieu</span><b>' + (esc(s.lieu) || '—') + '</b></div><div class="row"><span>Adresse</span><div>' + (esc(s.adresse) || '—') + '</div></div><div class="row"><span>Durée</span><div>' + (du >= 60 ? Math.floor(du / 60) + ' h ' + (du % 60 ? pad(du % 60) : '') : du + ' min') + '</div></div>' + (s.infos ? '<div class="row"><span>Infos</span><div style="white-space:pre-wrap">' + esc(s.infos) + '</div></div>' : '') +
     (q ? '<div style="display:flex;gap:8px;margin-top:10px"><a class="btn g" style="flex:1" href="https://maps.apple.com/?q=' + q + '">Plans (iPhone)</a><a class="btn g" style="flex:1" href="https://www.google.com/maps/search/?api=1&query=' + q + '">Google Maps</a></div>' : '') + '</div>' + mu + rp + '</div>';
   p.classList.add('on');
