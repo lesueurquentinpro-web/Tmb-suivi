@@ -14,6 +14,8 @@
 <link rel="icon" href="icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<script src="corps.js"></script>
+<script src="cardio.js"></script>
 <script>try{var t=localStorage.getItem('tmb-theme');if(t)document.documentElement.classList.add(t);}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#F1F2F5;--panel:#fff;--card:#F7F8FA;--soft:#F7F8FA;--line:#E1E4EA;--txt:#1F2937;--mid:#6B7686;--low:#9CA3AF;--faint:#9CA3AF;--acc:#EF7D22;--acc-soft:#FDE4C8;--sel-txt:#9A4A0C;--ink:#14161A;--vert:#2E9E6E;--green:#2E9E6E;--vert-soft:#DCF3E7;--red:#E5242C;--tagbg:#14161A;--todo:#FDE4C8;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06)}
@@ -180,6 +182,19 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;b
 .liste-mu button{flex:none;background:var(--panel);box-shadow:var(--shadow);border-radius:14px;padding:8px 12px;text-align:left}
 .liste-mu button.on{background:var(--acc-soft)}
 .liste-mu small{display:block;font-size:11px;color:var(--mid);font-weight:600}.liste-mu b{font:800 15px/1.1 var(--cond);text-transform:uppercase}
+.optp{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--acc)}.e[data-opt]{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.3) 0 5px,transparent 5px 10px)!important;outline:1.5px dashed rgba(0,0,0,.45);outline-offset:-1.5px}
+.corpsbox{max-width:230px;margin:6px auto 4px}.corpsbox [data-z]{cursor:pointer}html.sombre{--zone:#3A3B41;--zone-line:#26272B}@media (prefers-color-scheme:dark){html:not(.clair){--zone:#3A3B41;--zone-line:#26272B}}
+.bloc.cd{box-shadow:inset 0 0 0 2px #0E7FA8,var(--shadow)}.bloc.cd .bh{background:#0E7FA8;color:#fff;padding:12px}.bloc.cd .tag{background:#fff;color:#0E7FA8;overflow:hidden;text-overflow:ellipsis}.bloc.cd .bh .info,.bloc.cd .bh .info b{color:#fff}
+.lance{height:38px;padding:0 13px;border-radius:999px;background:#14161A;color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;flex:none}
+.exo.cdl{--b:#0E7FA8;--bs:#D6ECF5;background:#F2F9FC}html.sombre .exo.cdl{--b:#5BB5D6;--bs:#143039;background:#10232B}@media (prefers-color-scheme:dark){html:not(.clair) .exo.cdl{--b:#5BB5D6;--bs:#143039;background:#10232B}}
+.cdl .eh .num{background:#0E7FA8}.cdl .eh img{object-fit:contain}.cdl .voir{color:var(--b)}.cdl .st{grid-template-columns:1fr 1.1fr 1fr}.cdl .st div{background:var(--panel)}.cdl .st .a{background:var(--bs)}.cdl .st .a b,.cdl .st .a small,.cdl .st .a em{color:var(--b)}.cdl .st em{white-space:normal;line-height:1.2}.cdl .st b{text-transform:none}.st b.lg{font-size:17px;line-height:1.15;white-space:normal;padding:3px 0}.st b.md{font-size:21px;line-height:1.3}
+.cdl button.se{background:var(--panel);font-weight:700;min-height:44px}.cdl button.se.ok{background:var(--vert-soft);color:var(--vert)}.cdl button.se:disabled{opacity:.55}
+.itv{position:fixed;left:0;right:0;bottom:0;z-index:26;display:none;background:#14161A;color:#fff;border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -12px 40px rgba(0,0,0,.4);border-top:8px solid #6B7686}.itv.on{display:block}
+.itv.travail{border-color:#0E7FA8}.itv.recup,.itv.serie{border-color:#2E9E6E}.itv-l{font:800 26px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em;color:#B5BAC4}.travail .itv-l{color:#4DB9E0}.recup .itv-l,.serie .itv-l,.fini .itv-l{color:#4CCB92}
+.itv-t{font:800 110px/1 var(--cond);font-variant-numeric:tabular-nums}.fini .itv-t{font-size:60px;padding:14px 0}.itv-n{font:800 18px/1.1 var(--cond);text-transform:uppercase}.itv-s{font-size:15px;font-weight:600;color:#B5BAC4;margin:4px 0 12px;min-height:21px}
+.itv-b{height:8px;border-radius:4px;background:#33363E;overflow:hidden}.itv-b i{display:block;height:100%;width:0;background:#B5BAC4}.travail .itv-b i{background:#4DB9E0}.recup .itv-b i,.serie .itv-b i{background:#4CCB92}
+.itv-p{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}.itv-p i{width:11px;height:11px;border-radius:50%;background:#33363E}.itv-p .f{background:#4CCB92}.itv-p .c{background:#4DB9E0}
+.itv-r{display:flex;gap:8px;margin-top:16px;justify-content:center}.itv-r button{flex:1;height:52px;border-radius:16px;background:#33363E;color:#fff;font-weight:700}.itv-r button[aria-label]{flex:none;width:56px}
 </style>
 </head>
 <body>
@@ -188,6 +203,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;b
 <div class="fiche" id="fiche"></div>
 <div class="pop" id="pop"></div>
 <div class="chr" id="chr"></div>
+<div class="itv" id="itv"></div>
 <script>
 {
 const URL_API = 'https://fnczmpjfzkskimqawimw.supabase.co/rest/v1/rpc/';
@@ -196,7 +212,8 @@ const CR10 = [[0, 'Repos'], [1, 'Très très facile'], [2, 'Facile'], [3, 'Modé
 const CRC = ['#E8F5E9', '#C8E6C9', '#A5D6A7', '#DCEFA0', '#FFF59D', '#FFE082', '#FFCC80', '#FFAB91', '#FF8A65', '#F4511E', '#C62828'];
 const Q = [['sommeil', 'Sommeil', ['Très mauvais', 'Mauvais', 'Moyen', 'Bon', 'Excellent']], ['fatigue', 'Fatigue', ['Épuisé', 'Fatigué', 'Normal', 'Frais', 'Très frais']], ['courbatures', 'Courbatures', ['Très fortes', 'Fortes', 'Modérées', 'Légères', 'Aucune']], ['stress', 'Stress', ['Très stressé', 'Stressé', 'Normal', 'Détendu', 'Très détendu']]];
 const QC = ['#E5484D', '#F5A524', '#F5D90A', '#8BD17C', '#22C55E'];
-const DOUL = [[1, 'Courbature', '#F5C518', 'gêne normale après l’effort'], [2, 'Douleur', '#F28C28', 'ça fait mal, ça gêne le mouvement'], [3, 'Blessure', '#E5242C', 'je ne peux pas m’entraîner normalement']];
+let dvue = 'face';
+const DOUL = [[1, 'Gêne', '#F5C518', 'ça tire, ça gêne un peu'], [2, 'Douleur', '#F28C28', 'ça fait mal, ça gêne le mouvement'], [3, 'Blessure', '#E5242C', 'je ne peux pas m’entraîner normalement']];
 const ZONES = ['Cheville', 'Genou', 'Ischios', 'Quadriceps', 'Mollet', 'Adducteurs', 'Hanche', 'Dos', 'Épaule', 'Poignet / main', 'Pied'];
 const CHOIX = ['Très mauvais', 'Mauvais', 'Moyen', 'Bon', 'Très bon'];
 const JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
@@ -224,7 +241,7 @@ function demoData() {
   const HA = ['Halle Mon Conseil', '75 rue de la Chapelle, 37100 Tours'], CH = ['Chambrerie', '8b rue Daniel Mayer, 37100 Tours'], KI = ['Cabinet de kiné', 'Adresse du cabinet (exemple)'];
   const S = [[-2, 600, 90, 'MUSCULATION', '#E67424', CH, 6, ''], [-1, 1020, 100, 'ENT COLLECTIF', '#2A5BB5', HA, null, ''], [0, 600, 90, 'MUSCULATION', '#E67424', CH, null, ''], [0, 1020, 100, 'ENT COLLECTIF', '#2A5BB5', HA, null, 'Prévoir maillot réversible.'], [1, 540, 30, 'KINÉ · RDV PERSO', '#9B7FD4', KI, null, 'Apporte ton ordonnance et une serviette.', false], [1, 600, 75, 'ENT INDIV', '#139C8C', HA, null, ''], [1, 1050, 90, 'ENT COLLECTIF', '#2A5BB5', HA, null, ''], [3, 1200, 120, 'MATCH · ORCHIES', '#E5242C', HA, null, 'Rendez-vous salle à 18h30.']];
   return { joueur: { id: 'demo', prenom: 'Melvyn', nom: 'Ebonkoli', numero: '7', consentement: true }, aujourdhui: auj, maintenant: iso(now) + 'T' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':00', reglages: { wellness_jours: 'seance', wellness_liste: [], wellness_avant: '09:30:00', rpe_delai_jours: 2, questions: [], heures: true, remarque: true, douleurs: true, rpe_question: 'Comment as-tu trouvé la séance ?', rpe_labels: [] },
-    seances: S.map((x, i) => ({ id: 'd' + i, jour: addJ(auj, x[0]), debut: x[1], duree: x[2], titre: x[3], couleur: x[4], lieu: x[5][0], adresse: x[5][1], infos: x[7], rpe_demande: x[8] !== false, mon_rpe: x[6] })),
+    seances: S.map((x, i) => ({ id: 'd' + i, jour: addJ(auj, x[0]), debut: x[1], duree: x[2], titre: x[3], couleur: x[4], lieu: x[5][0], adresse: x[5][1], infos: x[7], rpe_demande: x[8] !== false, mon_rpe: x[6], optionnel: x[3] === 'ENT INDIV' })),
     wellness: [{ jour: addJ(auj, -1), sommeil: 4, fatigue: 3, courbatures: 3, stress: 4, heures_sommeil: 7.5 }, { jour: addJ(auj, -2), sommeil: 3, fatigue: 2, courbatures: 2, stress: 3, heures_sommeil: 6.5, douleurs: [{ type: 1, zone: 'Mollet gauche', intensite: 3 }] }] };
 }
 function demoMuscu(auj) {
@@ -233,8 +250,13 @@ function demoMuscu(auj) {
     { nom: 'BLOC 1', series: 5, repos: '2 min 30 s', exos: [X('PRESS MACHINE', '8', '60', '%', '2-0-1', 'Dos bien plaqué au dossier, redescends en contrôle.'), X('SPLIT JERK KB', '4', '12', 'kg', 'Explosif', 'Dip court, pousse avec les jambes.', true)] },
     { nom: 'BLOC 2', series: 4, repos: '1 min 30 s', exos: [X('Knee tuck sur swiss ball', '8', '', '', '2-1-2', ''), X('Leg curl sur swiss ball', '8', '', '', '1-0-4', 'Bassin haut, retiens 4 s au retour.')] },
     { nom: 'BLOC 3', series: 3, repos: '1 min', exos: [X('DRAPEAU', '4', '', '', 'Lent', ''), X('ROTATION D/G SWISSBALL', '8', '', '', 'Contrôle', '', true)] }] };
-  S.blocs.forEach((b, bi) => b.exos.forEach((e, ei) => { e.cle = 's0b' + bi + 'e' + ei; }));
-  return { contenus: { d2: [S], d0: [JSON.parse(JSON.stringify(Object.assign({}, S, { titre: 'MOULAYE / MELVIN FORCE C2' })))] }, saisies: [{ seance_id: 'd0', exo_cle: 's0b0e0', exo: 'PRESS MACHINE', series: [52, 55, 55, 57, 57], valide: true, jour: addJ(auj, -2) }, { seance_id: 'd0', exo_cle: 's0b0e1', exo: 'SPLIT JERK KB', series: [10, 12, 12, 12, 12], valide: true, jour: addJ(auj, -2) }], maxis: { 'PRESS MACHINE': 95 } };
+  const C = (n, code, type, rep, trav, travU, rec, recT, int, intU, note) => ({ n, img: '', reps: '', charge: '', unit: '', tempo: '', note: note || '', cote: false, sr: [], cardio: true, nbReps: rep, trav, travU, rec, recT, int, intU, schema: { code, type, lieux: [] } });
+  const K = { titre: 'CARDIO TERRAIN + PISTE', objectif: 'PMA', duree: '50', rpe: '8', cycle: 'CYCLE 2', joueurs: [], blocs: [
+    { nom: 'CARDIO', type: 'cardio', lieu: 'Terrain', series: 2, repos: '3 min', exos: [C('Intermittent 15/15', '15/15', 'inter', 12, 15, 's', 15, 'passive', 95, 'vmi')] },
+    { nom: 'PISTE', type: 'cardio', lieu: 'Piste', series: 1, repos: '', exos: [C('400 m répétés', '400', 'frac', 4, 400, 'm', 90, 'marche', 85, 'vmi'), C('Course continue', 'RUN', 'cont', 1, 10, 'min', '', 'passive', 2, 'fc', 'Retour au calme.')] },
+    { nom: 'CIRCUIT', series: 3, repos: '1 min', exos: [X('GOBELET SQUAT', '10', '20', 'kg', '2-0-1', ''), C('Navettes 5-10-5', '5-10-5', 'sprint', 1, 20, 'm', '', 'passive', '', 'max')] }] };
+  [S, K].forEach(y => y.blocs.forEach((b, bi) => b.exos.forEach((e, ei) => { e.cle = 's0b' + bi + 'e' + ei; })));
+  return { cardio: { vmi: 19.5, vmi_date: addJ(auj, -30), fc_max: 190 }, contenus: { d2: [S], d3: [K], d0: [JSON.parse(JSON.stringify(Object.assign({}, S, { titre: 'MOULAYE / MELVIN FORCE C2' })))] }, saisies: [{ seance_id: 'd0', exo_cle: 's0b0e0', exo: 'PRESS MACHINE', series: [52, 55, 55, 57, 57], valide: true, jour: addJ(auj, -2) }, { seance_id: 'd0', exo_cle: 's0b0e1', exo: 'SPLIT JERK KB', series: [10, 12, 12, 12, 12], valide: true, jour: addJ(auj, -2) }], maxis: { 'PRESS MACHINE': 95 } };
 }
 async function rpc(fn, args) {
   if (DEMO) {
@@ -378,7 +400,8 @@ function chargeDe(e, si) { // [grand texte, petit texte, kg conseillés]
   return [String(c), 'charge', null];
 }
 const repsDe = (e, si) => ((e.sr || [])[si] || {}).reps || e.reps || '—';
-const imgHTML = (e, k) => e.img ? '<img src="' + esc(e.img) + '" alt="" loading="lazy"' + (k ? ' data-act="fiche" data-k="' + esc(k) + '"' : '') + '>' : '<span class="ph"' + (k ? ' data-act="fiche" data-k="' + esc(k) + '"' : '') + '>' + ICO.photo + '</span>';
+const srcDe = e => e.img || (e.cardio && e.schema ? cdSchema(e.schema) : '');
+const imgHTML = (e, k) => srcDe(e) ? '<img src="' + esc(srcDe(e)) + '" alt="" loading="lazy"' + (k ? ' data-act="fiche" data-k="' + esc(k) + '"' : '') + '>' : '<span class="ph"' + (k ? ' data-act="fiche" data-k="' + esc(k) + '"' : '') + '>' + ICO.photo + '</span>';
 
 /* ---------- planning ---------- */
 const sDe = id => D.seances.find(x => x.id === id);
@@ -390,7 +413,7 @@ function carteMu(s) {
 }
 function evsJour(j) {
   const l = D.seances.filter(s => s.jour === j).sort((a, b) => a.debut - b.debut);
-  return l.map(s => '<div class="ev"><i class="bar" style="background:' + safeColor(s.couleur) + '"></i><div style="flex:1"><div class="hd" data-act="pop" data-id="' + esc(s.id) + '"><span class="h">' + hm(s.debut) + '</span><div class="t"><b>' + esc(s.titre) + '</b><span>' + esc(s.lieu) + (s.lieu ? ' · ' : '') + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</span></div>' + noteBtn(s) + '</div>' + carteMu(s) + '</div></div>').join('') || '<div class="card" style="text-align:center;color:var(--mid)">Repos, rien de prévu.</div>';
+  return l.map(s => '<div class="ev"><i class="bar" style="background:' + safeColor(s.couleur) + '"></i><div style="flex:1"><div class="hd" data-act="pop" data-id="' + esc(s.id) + '"><span class="h">' + hm(s.debut) + '</span><div class="t"><b>' + esc(s.titre) + '</b>' + (s.optionnel ? '<em class="optp">Optionnelle · viens si tu veux</em>' : '') + '<span>' + esc(s.lieu) + (s.lieu ? ' · ' : '') + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</span></div>' + noteBtn(s) + '</div>' + carteMu(s) + '</div></div>').join('') || '<div class="card" style="text-align:center;color:var(--mid)">Repos, rien de prévu.</div>';
 }
 const titreJour = j => j === D.aujourdhui ? 'Aujourd’hui · ' + fmt(j) : j === addJ(D.aujourdhui, 1) ? 'Demain · ' + fmt(j) : fmt(j);
 const lundiDe = j => addJ(j, -((d(j).getDay() + 6) % 7));
@@ -409,7 +432,7 @@ function semaine(lundi) {
   g += '<div class="grid"><div class="dh"></div>' + days.map(x => '<div class="dh' + (x === D.aujourdhui ? ' auj' : '') + '">' + JOURS[d(x).getDay()].replace('.', '') + '<b>' + d(x).getDate() + '</b></div>').join('');
   g += '<div style="position:relative;height:' + (H1 - H0) * PX + 'px">' + Array.from({ length: H1 - H0 }, (_, i) => '<div class="hr" style="position:absolute;top:' + (i * PX - 5) + 'px;right:0">' + (H0 + i) + 'h</div>').join('') + '</div>';
   g += days.map(x => '<div class="col" style="height:' + (H1 - H0) * PX + 'px;background:repeating-linear-gradient(to bottom,transparent 0,transparent ' + (PX - 1) + 'px,var(--line) ' + (PX - 1) + 'px,var(--line) ' + PX + 'px)">' + wk.filter(s => s.jour === x).map(s => { const top = Math.max(0, (s.debut / 60 - H0) * PX), ht = Math.max(18, s.duree / 60 * PX - 2), n = exosDe(s.id).length, fait = s.mon_rpe != null || (n && valides(s.id) === n);
-    return '<button class="e" data-act="pop" data-id="' + esc(s.id) + '" style="top:' + top + 'px;height:' + ht + 'px;background:' + safeColor(s.couleur) + '">' + esc(s.titre) + '<span>' + hm(s.debut) + '</span>' + (fait ? '<i class="mk">✓</i>' : '') + '</button>'; }).join('') + '</div>').join('') + '</div></div>';
+    return '<button class="e" data-act="pop" data-id="' + esc(s.id) + '" style="top:' + top + 'px;height:' + ht + 'px;background:' + safeColor(s.couleur) + '"' + (s.optionnel ? ' data-opt="1"' : '') + '>' + esc(s.titre) + '<span>' + hm(s.debut) + (s.optionnel ? ' · option' : '') + '</span>' + (fait ? '<i class="mk">✓</i>' : '') + '</button>'; }).join('') + '</div>').join('') + '</div></div>';
   return g;
 }
 function drawPlanning(app, bandeau) {
@@ -433,7 +456,7 @@ function drawPop() {
       '<button class="btn w" style="margin-top:12px" data-act="ouvrir-mu" data-id="' + esc(s.id) + '">' + (f === n ? 'Revoir ma séance' : 'Ouvrir ma séance') + (f ? ' · ' + f + ' / ' + n : '') + '</button></div>'; }
   const rp = s.mon_rpe != null ? '<div class="card"><span class="ok">Ton RPE : ' + s.mon_rpe + ' ✓</span></div>' : (s.rpe_demande && fin(s) < 0 && s.jour >= addJ(D.aujourdhui, -(D.reglages.rpe_delai_jours || 2)) ? '<button class="btn w" data-act="rpe" data-id="' + esc(s.id) + '">Noter ma séance</button>' : '');
   p.innerHTML = '<div class="sh" role="dialog" aria-label="' + esc(s.titre) + '"><div class="poi"></div><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="retour" data-act="fpop">Fermer ✕</button></div>' +
-    '<div class="band" style="background:' + safeColor(s.couleur) + '"><b>' + esc(s.titre) + '</b>' + esc(fmt(s.jour)) + ' · ' + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</div>' +
+    '<div class="band" style="background:' + safeColor(s.couleur) + '"><b>' + esc(s.titre) + '</b>' + (s.optionnel ? '<span style="display:block;font-weight:700">Séance optionnelle : viens si tu en as envie</span>' : '') + esc(fmt(s.jour)) + ' · ' + hm(s.debut) + ' – ' + hm(s.debut + s.duree) + '</div>' +
     '<div class="card"><div class="row"><span>Lieu</span><b>' + (esc(s.lieu) || '—') + '</b></div><div class="row"><span>Adresse</span><div>' + (esc(s.adresse) || '—') + '</div></div><div class="row"><span>Durée</span><div>' + (du >= 60 ? Math.floor(du / 60) + ' h ' + (du % 60 ? pad(du % 60) : '') : du + ' min') + '</div></div>' + (s.infos ? '<div class="row"><span>Infos</span><div style="white-space:pre-wrap">' + esc(s.infos) + '</div></div>' : '') +
     (q ? '<div style="display:flex;gap:8px;margin-top:10px"><a class="btn g" style="flex:1" href="https://maps.apple.com/?q=' + q + '">Plans (iPhone)</a><a class="btn g" style="flex:1" href="https://www.google.com/maps/search/?api=1&query=' + q + '">Google Maps</a></div>' : '') + '</div>' + mu + rp + '</div>';
   p.classList.add('on');
@@ -448,7 +471,14 @@ function seriesHTML(sid, e, k, ns, ok) {
   const v = (SA[sid + '|' + e.cle] || {}).series || [], kg = !!e.charge; // sans charge : le joueur note ses répétitions
   return '<div class="series" style="grid-template-columns:repeat(' + Math.min(ns, 6) + ',minmax(0,1fr))">' + Array.from({ length: ns }, (_, s) => { const x = v[s], c = kg ? chargeDe(e, s)[2] : num(repsDe(e, s)); return '<label class="se' + (x != null ? ' ok' : '') + '"><small>S' + (s + 1) + (x != null ? ' ✓' : '') + '</small><input inputmode="decimal" data-ch="' + esc(k) + '" data-s="' + s + '" value="' + (x == null ? '' : esc(String(x).replace('.', ','))) + '" placeholder="' + esc(c != null ? String(c).replace('.', ',') : '—') + '"' + (ok ? '' : ' disabled') + '><span class="u">' + (kg ? 'kg' : 'réps') + '</span></label>'; }).join('') + '</div>';
 }
+const estCd = b => b.type === 'cardio' || ((b.exos || []).length > 0 && b.exos.every(e => e.cardio));
+const VMI = () => (M.cardio || {}).vmi;
+function seriesCd(sid, e, k, ns, ok) {
+  const v = (SA[sid + '|' + e.cle] || {}).series || [];
+  return '<div class="series" style="grid-template-columns:repeat(' + Math.min(ns, 6) + ',minmax(0,1fr))">' + Array.from({ length: ns }, (_, s) => '<button class="se' + (v[s] != null ? ' ok' : '') + '" data-act="cds" data-k="' + esc(k) + '" data-s="' + s + '"' + (ok ? '' : ' disabled') + '>S' + (s + 1) + (v[s] != null ? ' ✓' : '') + '</button>').join('') + '</div>';
+}
 function stats(e) {
+  if (e.cardio) return '<div class="st">' + cdCases(e, M.cardio).map(([t, v, p], i) => '<div' + (i === 1 ? ' class="a"' : '') + '><small>' + esc(t) + '</small><b class="' + (v.length > 12 ? 'lg' : v.length > 8 ? 'md' : '') + '">' + esc(v) + '</b><em>' + (esc(p) || '&nbsp;') + '</em></div>').join('') + '</div>';
   const c = chargeDe(e, 0);
   return '<div class="st"><div><small>RÉPS</small><b>' + esc(e.reps || '—') + '</b><em>' + (e.cote ? 'par côté' : (e.sr || []).length ? 'variables' : '&nbsp;') + '</em></div><div class="a"><small>CHARGE</small><b>' + esc(c[0]) + '</b><em>' + esc((e.sr || []).length ? 'varie selon la série' : c[1]) + '</em></div><div><small>TEMPO</small><b' + (String(e.tempo || '').length > 6 ? ' style="font-size:19px;line-height:1.35"' : '') + '>' + esc(e.tempo || '—') + '</b><em>&nbsp;</em></div></div>';
 }
@@ -465,9 +495,10 @@ function drawMuscu(app, bandeau) {
     if (xi === 0) h += '<div class="tete"><div class="l"><span>Progression</span><b>' + f + ' / ' + n + ' exercices validés</b></div><div class="prog"><i style="width:' + (n ? Math.round(100 * f / n) : 0) + '%"></i></div></div>';
     (x.blocs || []).forEach((b, bi) => {
       const rep = secondes(b.repos);
-      h += '<div class="bloc"><div class="bh"><span class="tag">' + esc(b.nom || 'Bloc ' + (bi + 1)) + '</span><div class="info"><b>' + b.series + ' série' + (b.series > 1 ? 's' : '') + '</b>' + (b.repos ? '<br>repos ' + esc(b.repos) : '') + '</div>' + (rep ? '<button class="pill chrono" data-act="chrono" data-sec="' + rep + '" data-lb="' + esc(b.nom || '') + '">' + ICO.chrono + mmss(rep) + '</button>' : '') + '</div>';
+      const cd = estCd(b), jouable = (b.exos || []).some(e => e.cardio);
+      h += '<div class="bloc' + (cd ? ' cd' : '') + '"><div class="bh"><span class="tag">' + esc(b.nom || 'Bloc ' + (bi + 1)) + '</span><div class="info"><b>' + b.series + ' série' + (b.series > 1 ? 's' : '') + '</b>' + (b.repos && (!cd || b.series > 1) ? '<br>' + (cd ? 'récup ' : 'repos ') + esc(b.repos) : '') + (cd && b.lieu ? '<br>' + esc(b.lieu) : '') + '</div>' + (cd && jouable ? '<button class="lance" data-act="cdl" data-id="' + esc(s.id) + '" data-x="' + xi + '" data-b="' + bi + '">▶ Lancer</button>' : rep ? '<button class="pill chrono" data-act="chrono" data-sec="' + rep + '" data-lb="' + esc(b.nom || '') + '">' + ICO.chrono + mmss(rep) + '</button>' : '') + '</div>';
       (b.exos || []).forEach((e, ei) => { const k = s.id + '|' + e.cle, v = SA[k] || {};
-        h += '<div class="exo' + (v.valide ? ' fait' : '') + '"><div class="eh"><span class="num">' + (ei + 1) + '</span>' + imgHTML(e, k) + '<div class="n" data-act="fiche" data-k="' + esc(k) + '"><b>' + esc(e.n) + '</b><span class="voir">Voir la fiche ›</span></div><button class="val" data-act="val" data-k="' + esc(k) + '" aria-label="Valider l’exercice"' + (ok ? '' : ' disabled') + '>' + ICO.check + '</button></div>' + stats(e) + seriesHTML(s.id, e, k, +b.series || 1, ok) + (e.note ? '<div class="note">' + esc(e.note) + '</div>' : '') + '</div>'; });
+        h += '<div class="exo' + (e.cardio ? ' cdl' : '') + (v.valide ? ' fait' : '') + '"><div class="eh"><span class="num">' + (ei + 1) + '</span>' + imgHTML(e, k) + '<div class="n" data-act="fiche" data-k="' + esc(k) + '"><b>' + esc(e.n) + '</b><span class="voir">Voir la fiche ›</span></div><button class="val" data-act="val" data-k="' + esc(k) + '" aria-label="Valider l’exercice"' + (ok ? '' : ' disabled') + '>' + ICO.check + '</button></div>' + stats(e) + (e.cardio ? (cd ? '' : '<button class="lance" style="width:100%;margin-top:8px" data-act="cdl" data-id="' + esc(s.id) + '" data-x="' + xi + '" data-b="' + bi + '" data-e="' + ei + '">▶ Lancer</button>') + seriesCd(s.id, e, k, +b.series || 1, ok) : seriesHTML(s.id, e, k, +b.series || 1, ok)) + (e.note ? '<div class="note">' + esc(e.note) + '</div>' : '') + '</div>'; });
       h += '</div>';
     });
   });
@@ -480,12 +511,12 @@ function drawFiche() {
   if (!r) { f.classList.remove('on'); document.body.style.overflow = ''; return; }
   const { s, b, e } = r, L = exosDe(s.id).map(([, , y]) => s.id + '|' + y.cle), p = L.indexOf(fiche), c = chargeDe(e, 0), v = SA[fiche] || {}, rep = secondes(b.repos), ok = ouvert(s);
   f.innerHTML = '<div class="in"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><button class="retour" data-act="ffiche">' + ICO.back + 'Séance</button><span class="pill">Exercice ' + (p + 1) + ' / ' + L.length + '</span></div>' +
-    (e.img ? '<div class="fimg"><img src="' + esc(e.img) + '" alt="' + esc(e.n) + '"></div>' : '') +
+    (srcDe(e) ? '<div class="fimg"><img src="' + esc(srcDe(e)) + '" alt="' + esc(e.n) + '"></div>' : '') +
     '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap"><span class="tag">' + esc(b.nom) + '</span><span class="pill">' + b.series + ' séries</span>' + (b.repos ? '<span class="pill">repos ' + esc(b.repos) + '</span>' : '') + '</div><h1>' + esc(e.n) + '</h1>' +
-    '<div class="big4"><div><small>SÉRIES</small><b>' + b.series + '</b><em>&nbsp;</em></div><div><small>RÉPS</small><b>' + esc(e.reps || '—') + '</b><em>' + (e.cote ? 'par côté' : '&nbsp;') + '</em></div><div class="a"><small>CHARGE</small><b>' + esc(c[0]) + '</b><em>' + esc(c[1]) + '</em></div><div><small>TEMPO</small><b' + (String(e.tempo || '').length > 7 ? ' style="font-size:26px;line-height:1.38"' : '') + '>' + esc(e.tempo || '—') + '</b><em>&nbsp;</em></div></div>' +
+    (e.cardio ? '<div class="exo cdl" style="border:0;border-radius:18px;margin-bottom:12px">' + stats(e) + '</div>' : '<div class="big4"><div><small>SÉRIES</small><b>' + b.series + '</b><em>&nbsp;</em></div><div><small>RÉPS</small><b>' + esc(e.reps || '—') + '</b><em>' + (e.cote ? 'par côté' : '&nbsp;') + '</em></div><div class="a"><small>CHARGE</small><b>' + esc(c[0]) + '</b><em>' + esc(c[1]) + '</em></div><div><small>TEMPO</small><b' + (String(e.tempo || '').length > 7 ? ' style="font-size:26px;line-height:1.38"' : '') + '>' + esc(e.tempo || '—') + '</b><em>&nbsp;</em></div></div>') +
     ((e.sr || []).length ? '<div class="card"><b>Détail des séries</b><table style="margin-top:6px"><tr><th>Série</th><th>Réps</th><th>Charge</th></tr>' + e.sr.map((x, i) => '<tr><td>S' + (i + 1) + '</td><td>' + esc(repsDe(e, i)) + '</td><td>' + esc(chargeDe(e, i)[0]) + '</td></tr>').join('') + '</table></div>' : '') +
     (e.note ? '<div class="card"><b>Consignes du coach</b><p style="white-space:pre-wrap">' + esc(e.note) + '</p></div>' : '') +
-    '<div class="card"><b>Tes séries</b>' + seriesHTML(s.id, e, fiche, +b.series || 1, ok) +
+    '<div class="card"><b>Tes séries</b>' + (e.cardio ? '<div class="cdl">' + seriesCd(s.id, e, fiche, +b.series || 1, ok) + '</div>' : seriesHTML(s.id, e, fiche, +b.series || 1, ok)) +
     '<div class="rang">' + (rep ? '<button class="btn noir" data-act="chrono" data-sec="' + rep + '" data-lb="' + esc(b.nom || '') + '">' + ICO.chrono + 'Récup ' + mmss(rep) + '</button>' : '') + '<button class="btn ' + (v.valide ? 'g' : 'vert') + '" data-act="val" data-k="' + esc(fiche) + '"' + (ok ? '' : ' disabled') + '>' + (v.valide ? 'Validé ✓' : 'Valider l’exo') + '</button></div></div>' +
     '<div class="rang"><button class="btn g" data-act="fiche" data-k="' + esc(L[p - 1] || '') + '"' + (p ? '' : ' disabled') + '>‹ Précédent</button><button class="btn g" data-act="fiche" data-k="' + esc(L[p + 1] || '') + '"' + (p < L.length - 1 ? '' : ' disabled') + '>Suivant ›</button></div></div>';
   f.classList.add('on'); document.body.style.overflow = 'hidden';
@@ -524,13 +555,14 @@ function drawRpe(app, bandeau) {
 function drawWellness(app, bandeau) {
   const w = vue.w, q = QS(), nb = q.filter(([k]) => w.a[k]).length, tot = q.reduce((t, [k]) => t + (w.a[k] || 0), 0);
   const ok = nb === q.length || (nb === 0 && w.d.length > 0);
-  const dl = opt('douleurs') ? '<div class="q"><b>Douleurs</b><div style="font-size:13px;color:var(--mid);margin:-4px 0 8px">Une gêne, une douleur ou une blessure ? Ajoute-la (une par endroit).</div>' + w.d.map((x, i) =>
-      '<div class="dl" style="border-color:' + DOUL[x.type - 1][2] + '"><div class="dtypes">' + DOUL.map(([t, n, c]) => '<button data-act="dtype" data-i="' + i + '" data-v="' + t + '" class="' + (x.type === t ? 'on' : '') + '" style="' + (x.type === t ? 'background:' + c + ';color:' + (t === 1 ? '#1C1C1E' : '#fff') : '') + '"><b>' + t + '</b>' + n + '</button>').join('') + '</div>' +
-      '<div style="font-size:12.5px;color:var(--mid);margin:4px 2px 8px">' + esc(DOUL[x.type - 1][3]) + '</div>' +
-      '<div class="field" style="margin:0"><input id="dz' + i + '" maxlength="100" placeholder="Où ? ex. genou droit" value="' + esc(x.zone) + '"></div><div class="zones">' + ZONES.map(z => '<button data-act="dzone" data-i="' + i + '" data-v="' + esc(z) + '">' + esc(z) + '</button>').join('') + '</div>' +
-      '<div style="font-size:13px;margin:10px 2px 0">Intensité : <b>' + (x.int == null ? '—' : x.int + ' / 10') + '</b></div><div class="rpeline sm">' + CRC.map((c, n) => '<button data-act="dint" data-i="' + i + '" data-v="' + n + '" class="' + (x.int === n ? 'on' : '') + '" style="background:' + c + ';color:' + (n >= 9 ? '#fff' : '#1C1C1E') + '">' + n + '</button>').join('') + '</div>' +
-      '<button class="btn g" data-act="ddel" data-i="' + i + '" style="min-height:34px;margin-top:8px;font-size:13px">Retirer</button></div>').join('') +
-      (w.d.length < 6 ? '<button class="btn g w" data-act="dadd" style="margin-top:4px">+ Signaler une douleur</button>' : '') + '</div>' : '';
+  const vals = {}; w.d.forEach(x => { if (x.zid) vals[x.zid] = x.int == null ? 3 : x.int; });
+  const dl = opt('douleurs') ? '<div class="q"><b>Une gêne ou une douleur ?</b><div style="font-size:13px;color:var(--mid);margin:-4px 0 8px">Touche l’endroit sur le corps (touche encore pour l’enlever). Rien à signaler ? Passe.</div>' +
+      '<div class="seg" style="box-shadow:none;background:var(--card)"><button data-act="dvue" data-v="face" class="' + (dvue === 'face' ? 'on' : '') + '">Face</button><button data-act="dvue" data-v="dos" class="' + (dvue === 'dos' ? 'on' : '') + '">Dos</button></div>' +
+      '<div class="corpsbox">' + (window.CORPS ? CORPS.corps(dvue, vals, { labels: 1 }) : '') + '</div>' +
+      w.d.map((x, i) =>
+      '<div class="dl" style="border-color:' + DOUL[x.type - 1][2] + '"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px"><b style="font:800 18px/1.05 var(--cond);text-transform:uppercase">' + esc(x.zone || 'Zone') + '</b><button class="btn g" data-act="ddel" data-i="' + i + '" style="min-height:30px;font-size:12px;padding:0 10px">Retirer</button></div><div class="dtypes">' + DOUL.map(([t, n, c]) => '<button data-act="dtype" data-i="' + i + '" data-v="' + t + '" class="' + (x.type === t ? 'on' : '') + '" style="' + (x.type === t ? 'background:' + c + ';color:' + (t === 1 ? '#1C1C1E' : '#fff') : '') + '"><b>' + t + '</b>' + n + '</button>').join('') + '</div>' +
+      '<div style="font-size:12.5px;color:var(--mid);margin:4px 2px 0">' + esc(DOUL[x.type - 1][3]) + '</div>' +
+      '<div style="font-size:13px;margin:10px 2px 0">Intensité : <b>' + (x.int == null ? '—' : x.int + ' / 10') + '</b></div><div class="rpeline sm">' + CRC.map((c, n) => '<button data-act="dint" data-i="' + i + '" data-v="' + n + '" class="' + (x.int === n ? 'on' : '') + '" style="background:' + c + ';color:' + (n >= 9 ? '#fff' : '#1C1C1E') + '">' + n + '</button>').join('') + '</div></div>').join('') + '</div>' : '';
   app.innerHTML = bandeau + '<div class="top"><div class="club">' + esc(fmt(D.aujourdhui)) + '</div><button class="btn g x" data-act="retour" style="min-height:36px">Annuler</button></div><h1>Bien-être du matin</h1><div class="card">' +
     q.map(([k, n, ls]) => '<div class="q"><b>' + esc(n) + '</b><div class="opts">' + ls.map((l, i) => '<button data-act="q" data-k="' + esc(k) + '" data-v="' + (i + 1) + '" class="' + (w.a[k] === i + 1 ? 'on' : '') + '" style="' + (w.a[k] === i + 1 ? 'background:' + QC[i] : '') + '"><b>' + (i + 1) + '</b>' + esc(l) + '</button>').join('') + '</div></div>').join('') + dl +
     (opt('heures') ? '<div class="field"><span style="flex:1">Heures de sommeil</span><input id="hs" inputmode="decimal" placeholder="ex. 7,5" style="max-width:110px" value="' + esc(w.h == null ? '' : String(w.h).replace('.', ',')) + '"></div>' : '') +
@@ -548,8 +580,8 @@ function drawReponses(app, bandeau) {
   const r = D.seances.filter(s => s.mon_rpe != null).sort((a, b) => b.jour.localeCompare(a.jour) || b.debut - a.debut);
   const w = D.wellness;
   // charges : meilleure série par exercice et par jour (exercices sans charge : répétitions, non affichées ici)
-  const sansCharge = {}; for (const id in M.contenus || {}) for (const x of M.contenus[id]) for (const b of x.blocs || []) for (const e of b.exos || []) if (!e.charge) sansCharge[e.n] = 1;
-  const par = {}; (M.saisies || []).forEach(x => { if (!x.exo || sansCharge[x.exo]) return; const v = (x.series || []).filter(y => y != null).map(Number); if (!v.length) return; (par[x.exo] = par[x.exo] || []).push([x.jour, Math.max(...v)]); });
+  const sansCharge = {}; for (const id in M.contenus || {}) for (const x of M.contenus[id]) for (const b of x.blocs || []) for (const e of b.exos || []) if (!e.charge || e.cardio) sansCharge[e.n] = 1;
+  const par = {}; (M.saisies || []).forEach(x => { if (!x.exo || sansCharge[x.exo]) return; const v = (x.series || []).filter(y => y != null).map(Number); if (!v.length || v.every(y => y === 1)) return; /* 1 = série cardio cochée, pas une charge */ (par[x.exo] = par[x.exo] || []).push([x.jour, Math.max(...v)]); });
   const exos = Object.keys(par).sort((a, b) => par[b][0][0].localeCompare(par[a][0][0]));
   const imgDe = n => { for (const id in M.contenus || {}) for (const x of M.contenus[id]) for (const b of x.blocs || []) for (const e of b.exos || []) if (e.n === n && e.img) return e.img; return ''; };
   app.innerHTML = bandeau + entete('Mes progrès', '8 DERNIÈRES SEMAINES') +
@@ -559,10 +591,12 @@ function drawReponses(app, bandeau) {
     '<div class="card"><h2 style="margin-top:2px">RPE des séances</h2>' + (r.length ? '<table><tr><th>Séance</th><th>Jour</th><th>RPE</th></tr>' + r.map(s => '<tr><td>' + esc(s.titre) + '</td><td>' + esc(fmt(s.jour)) + '</td><td><b>' + s.mon_rpe + '</b></td></tr>').join('') + '</table>' : '<p class="empty">Pas encore de RPE.</p>') + '</div>';
 }
 function drawAide(app, bandeau) {
-  app.innerHTML = bandeau + '<div style="margin-bottom:10px"><button class="retour" data-tab="planning">' + ICO.back + 'Planning</button></div><h1>Aide</h1>' + carteRappels(false) + '<div class="card"><b>Installer sur ton téléphone</b><p style="font-size:14px">iPhone : bouton Partager de Safari → « Sur l’écran d’accueil ».<br>Android : menu ⋮ de Chrome → « Ajouter à l’écran d’accueil ».</p></div><div class="card"><b>Ma muscu</b><p style="font-size:14px">Le jour de la séance, note la charge de chaque série : la case se met en vert. Quand toutes les séries sont remplies, l’exercice est validé. Tu peux aussi le valider avec le rond. Le minuteur de récup démarre tout seul après chaque série. Touche l’image d’un exercice pour voir sa fiche.</p></div><div class="card"><b>Le RPE</b><p style="font-size:14px">Environ 30 minutes après la séance, note l’effort de toute la séance de 0 (repos) à 10 (maximal). Sois honnête : il n’y a pas de bonne ou de mauvaise note.</p></div><div class="card"><b>Le bien-être</b><p style="font-size:14px">Le matin, 1 = mauvais, 5 = très bien. Si tu as mal quelque part, signale-le dans « Douleurs » : courbature, douleur ou blessure, où et à quelle intensité. Le staff est prévenu. Tu peux corriger ta réponse dans la journée.</p></div><div class="card"><b>Tes données</b><p style="font-size:14px">Seul le staff les voit. Pour les consulter ou les effacer, demande à ton préparateur.</p></div>';
+  app.innerHTML = bandeau + '<div style="margin-bottom:10px"><button class="retour" data-tab="planning">' + ICO.back + 'Planning</button></div><h1>Aide</h1>' + carteRappels(false) + '<div class="card"><b>Installer sur ton téléphone</b><p style="font-size:14px">iPhone : bouton Partager de Safari → « Sur l’écran d’accueil ».<br>Android : menu ⋮ de Chrome → « Ajouter à l’écran d’accueil ».</p></div><div class="card"><b>Ma muscu</b><p style="font-size:14px">Le jour de la séance, note la charge de chaque série : la case se met en vert. Quand toutes les séries sont remplies, l’exercice est validé. Tu peux aussi le valider avec le rond. Le minuteur de récup démarre tout seul après chaque série. Touche l’image d’un exercice pour voir sa fiche. Pour le cardio, « Lancer » démarre le minuteur travail / récup : garde l’appli ouverte et le son activé.</p></div><div class="card"><b>Le RPE</b><p style="font-size:14px">Environ 30 minutes après la séance, note l’effort de toute la séance de 0 (repos) à 10 (maximal). Sois honnête : il n’y a pas de bonne ou de mauvaise note.</p></div><div class="card"><b>Le bien-être</b><p style="font-size:14px">Le matin, 1 = mauvais, 5 = très bien. Si tu as mal ou une gêne quelque part, touche l’endroit sur le corps (face ou dos), puis dis si c’est une gêne, une douleur ou une blessure, et son intensité. Le staff est prévenu. Tu peux corriger ta réponse dans la journée.</p></div><div class="card"><b>Tes données</b><p style="font-size:14px">Seul le staff les voit. Pour les consulter ou les effacer, demande à ton préparateur.</p></div>';
 }
 
 document.addEventListener('click', async ev => {
+  const zg = ev.target.closest && ev.target.closest('.corpsbox [data-z]');
+  if (zg && vue && vue.type === 'wellness') { lire(); const id = zg.dataset.z, k = vue.w.d.findIndex(x => x.zid === id); if (k >= 0) vue.w.d.splice(k, 1); else if (vue.w.d.length >= 10) toast('10 zones au maximum.'); else vue.w.d.push({ type: 1, zone: CORPS.nomDe(id), zid: id, int: null }); draw(); return; }
   if (ev.target.id === 'pop') { pop = null; drawPop(); return; }
   const b = ev.target.closest('[data-act],[data-tab]'); if (!b || b.disabled) return;
   if (b.dataset.tab) { tab = b.dataset.tab; vue = null; pop = null; fiche = null; draw(); scrollTo(0, 0); return; }
@@ -578,6 +612,11 @@ document.addEventListener('click', async ev => {
   else if (a === 'fiche') { if (b.dataset.k) { fiche = b.dataset.k; drawFiche(); $('#fiche').scrollTo(0, 0); } }
   else if (a === 'ffiche') { fiche = null; draw(); }
   else if (a === 'chrono') chrono(+b.dataset.sec, b.dataset.lb || '');
+  else if (a === 'itv') cdBouton(b.dataset.v);
+  else if (a === 'cdl') { const y = seancesMu(b.dataset.id)[+b.dataset.x].blocs[+b.dataset.b], un = b.dataset.e; stopChrono(); cdLancer((un != null ? [y.exos[+un]] : y.exos).filter(e => e.cardio), un != null ? 1 : +y.series || 1, secondes(y.repos), VMI()); }
+  else if (a === 'cds') { const k = b.dataset.k, z = trouverExo(k); if (!z) return; const si = +b.dataset.s, v = SA[k] = SA[k] || { series: [], valide: false };
+    v.series = Array.from({ length: +z.b.series || 1 }, (_, n) => n === si ? (v.series[n] == null ? 1 : null) : (v.series[n] == null ? null : v.series[n]));
+    v.valide = v.series.every(y => y != null); enregistrer(k); draw(); }
   else if (a === 't') { if (b.dataset.v === 'x') stopChrono(); else { T.fin += +b.dataset.v * 1000; T.total = Math.max(T.total, Math.ceil((T.fin - Date.now()) / 1000)); tick(); } }
   else if (a === 'val') { const k = b.dataset.k, v = SA[k] = SA[k] || { series: [], valide: false }; v.valide = !v.valide; enregistrer(k); draw(); if (v.valide) toast('Exercice validé ✓'); }
   else if (a === 'terminer') { const s = sDe(b.dataset.id); stopChrono();
@@ -590,12 +629,11 @@ document.addEventListener('click', async ev => {
   else if (a === 'push-essai') { b.disabled = true; try { const n = await pushEssai(); toast(n ? 'Notification d’essai envoyée' : 'Aucun téléphone inscrit : réactive les rappels.'); } catch (e) { toast(e.message); } b.disabled = false; }
   else if (a === 'rpe') { const s = sDe(b.dataset.id); if (s) { pop = null; vue = { type: 'rpe', s, v: null }; draw(); scrollTo(0, 0); } }
   else if (a === 'note') { vue.v = +b.dataset.v; draw(); }
-  else if (a === 'wellness') { const w = wellnessDuJour(), an = w ? wAns(w) : {}, A = {}; QS().forEach(([k]) => { if (an[k]) A[k] = +an[k]; }); vue = { type: 'wellness', w: { a: A, h: w ? w.heures_sommeil : null, r: '', d: w ? (w.douleurs || []).map(z => ({ type: +z.type, zone: z.zone || '', int: z.intensite })) : [] } }; draw(); scrollTo(0, 0); }
+  else if (a === 'wellness') { const w = wellnessDuJour(), an = w ? wAns(w) : {}, A = {}; QS().forEach(([k]) => { if (an[k]) A[k] = +an[k]; }); vue = { type: 'wellness', w: { a: A, h: w ? w.heures_sommeil : null, r: '', d: w ? (w.douleurs || []).map(z => ({ type: +z.type, zone: z.zone || '', zid: z.zid || '', int: z.intensite })) : [] } }; draw(); scrollTo(0, 0); }
   else if (a === 'q') { lire(); vue.w.a[b.dataset.k] = vue.w.a[b.dataset.k] === +b.dataset.v ? undefined : +b.dataset.v; draw(); }
-  else if (a === 'dadd') { lire(); vue.w.d.push({ type: 1, zone: '', int: null }); draw(); }
+  else if (a === 'dvue') { dvue = b.dataset.v; draw(); }
   else if (a === 'ddel') { lire(); vue.w.d.splice(+b.dataset.i, 1); draw(); }
   else if (a === 'dtype') { lire(); vue.w.d[+b.dataset.i].type = +b.dataset.v; draw(); }
-  else if (a === 'dzone') { lire(); vue.w.d[+b.dataset.i].zone = b.dataset.v; draw(); }
   else if (a === 'dint') { lire(); vue.w.d[+b.dataset.i].int = +b.dataset.v; draw(); }
   else if (a === 'retour') { vue = null; draw(); }
   else if (a === 'envoyer-rpe') {
@@ -608,7 +646,7 @@ document.addEventListener('click', async ev => {
     if (w.d.some(x => x.int == null)) return toast('Indique l’intensité de chaque douleur (0 à 10).');
     const rep = {}; QS().forEach(([k]) => { if (w.a[k]) rep[k] = w.a[k]; });
     b.disabled = true; b.textContent = 'Envoi…';
-    try { await rpc('joueur_bienetre', { p_code: code, p_reponses: rep, p_heures: opt('heures') ? w.h : null, p_remarque: opt('remarque') ? (w.r || null) : null, p_douleurs: opt('douleurs') ? w.d.map(x => ({ type: x.type, zone: x.zone.slice(0, 100), intensite: x.int })) : [] }); vue = null; toast('Merci, bien-être envoyé ✓'); await charger(); }
+    try { await rpc('joueur_bienetre', { p_code: code, p_reponses: rep, p_heures: opt('heures') ? w.h : null, p_remarque: opt('remarque') ? (w.r || null) : null, p_douleurs: opt('douleurs') ? w.d.map(x => ({ type: x.type, zone: (x.zone || '').slice(0, 100), zid: x.zid || undefined, intensite: x.int })) : [] }); vue = null; toast('Merci, bien-être envoyé ✓'); await charger(); }
     catch (e) { toast(e.message); b.disabled = false; b.textContent = 'Réessayer'; }
   }
 });
@@ -623,7 +661,7 @@ document.addEventListener('change', ev => {
   enregistrer(k); draw();
   const rep = secondes(r.b.repos); if (x != null && avant == null && rep) chrono(rep, r.b.nom || '');
 });
-function lire() { if (!vue || vue.type !== 'wellness') return; vue.w.d.forEach((x, i) => { const z = $('#dz' + i); if (z) x.zone = z.value; }); const hs = $('#hs'), rq = $('#rq'); if (hs) { const v = hs.value.trim().replace(',', '.'); vue.w.h = v === '' ? null : +v; } if (rq) vue.w.r = rq.value.slice(0, 500); }
+function lire() { if (!vue || vue.type !== 'wellness') return; const hs = $('#hs'), rq = $('#rq'); if (hs) { const v = hs.value.trim().replace(',', '.'); vue.w.h = v === '' ? null : +v; } if (rq) vue.w.r = rq.value.slice(0, 500); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && D && !vue && !fiche && !Object.keys(enCours).length && !document.activeElement.matches('input')) charger(); });
 charger();
 }
