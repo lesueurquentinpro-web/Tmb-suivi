@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <script src="corps.js"></script>
+<script src="cardio.js"></script>
 <script>try{var t=localStorage.getItem('tmb-theme');if(t)document.documentElement.classList.add(t);}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#F1F2F5;--panel:#fff;--card:#F7F8FA;--soft:#F7F8FA;--line:#E1E4EA;--txt:#1F2937;--mid:#6B7686;--low:#9CA3AF;--faint:#9CA3AF;--acc:#EF7D22;--acc-soft:#FDE4C8;--sel-txt:#9A4A0C;--ink:#14161A;--vert:#2E9E6E;--green:#2E9E6E;--vert-soft:#DCF3E7;--red:#E5242C;--tagbg:#14161A;--todo:#FDE4C8;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06)}
@@ -183,6 +184,17 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;b
 .liste-mu small{display:block;font-size:11px;color:var(--mid);font-weight:600}.liste-mu b{font:800 15px/1.1 var(--cond);text-transform:uppercase}
 .optp{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--acc)}.e[data-opt]{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.3) 0 5px,transparent 5px 10px)!important;outline:1.5px dashed rgba(0,0,0,.45);outline-offset:-1.5px}
 .corpsbox{max-width:230px;margin:6px auto 4px}.corpsbox [data-z]{cursor:pointer}html.sombre{--zone:#3A3B41;--zone-line:#26272B}@media (prefers-color-scheme:dark){html:not(.clair){--zone:#3A3B41;--zone-line:#26272B}}
+.bloc.cd{box-shadow:inset 0 0 0 2px #0E7FA8,var(--shadow)}.bloc.cd .bh{background:#0E7FA8;color:#fff;padding:12px}.bloc.cd .tag{background:#fff;color:#0E7FA8;overflow:hidden;text-overflow:ellipsis}.bloc.cd .bh .info,.bloc.cd .bh .info b{color:#fff}
+.lance{height:38px;padding:0 13px;border-radius:999px;background:#14161A;color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;flex:none}
+.exo.cdl{--b:#0E7FA8;--bs:#D6ECF5;background:#F2F9FC}html.sombre .exo.cdl{--b:#5BB5D6;--bs:#143039;background:#10232B}@media (prefers-color-scheme:dark){html:not(.clair) .exo.cdl{--b:#5BB5D6;--bs:#143039;background:#10232B}}
+.cdl .eh .num{background:#0E7FA8}.cdl .eh img{object-fit:contain}.cdl .voir{color:var(--b)}.cdl .st{grid-template-columns:1fr 1.1fr 1fr}.cdl .st div{background:var(--panel)}.cdl .st .a{background:var(--bs)}.cdl .st .a b,.cdl .st .a small,.cdl .st .a em{color:var(--b)}.cdl .st em{white-space:normal;line-height:1.2}.cdl .st b{text-transform:none}.st b.lg{font-size:17px;line-height:1.15;white-space:normal;padding:3px 0}.st b.md{font-size:21px;line-height:1.3}
+.cdl button.se{background:var(--panel);font-weight:700;min-height:44px}.cdl button.se.ok{background:var(--vert-soft);color:var(--vert)}.cdl button.se:disabled{opacity:.55}
+.itv{position:fixed;left:0;right:0;bottom:0;z-index:26;display:none;background:#14161A;color:#fff;border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -12px 40px rgba(0,0,0,.4);border-top:8px solid #6B7686}.itv.on{display:block}
+.itv.travail{border-color:#0E7FA8}.itv.recup,.itv.serie{border-color:#2E9E6E}.itv-l{font:800 26px/1 var(--cond);text-transform:uppercase;letter-spacing:.04em;color:#B5BAC4}.travail .itv-l{color:#4DB9E0}.recup .itv-l,.serie .itv-l,.fini .itv-l{color:#4CCB92}
+.itv-t{font:800 110px/1 var(--cond);font-variant-numeric:tabular-nums}.fini .itv-t{font-size:60px;padding:14px 0}.itv-n{font:800 18px/1.1 var(--cond);text-transform:uppercase}.itv-s{font-size:15px;font-weight:600;color:#B5BAC4;margin:4px 0 12px;min-height:21px}
+.itv-b{height:8px;border-radius:4px;background:#33363E;overflow:hidden}.itv-b i{display:block;height:100%;width:0;background:#B5BAC4}.travail .itv-b i{background:#4DB9E0}.recup .itv-b i,.serie .itv-b i{background:#4CCB92}
+.itv-p{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}.itv-p i{width:11px;height:11px;border-radius:50%;background:#33363E}.itv-p .f{background:#4CCB92}.itv-p .c{background:#4DB9E0}
+.itv-r{display:flex;gap:8px;margin-top:16px;justify-content:center}.itv-r button{flex:1;height:52px;border-radius:16px;background:#33363E;color:#fff;font-weight:700}.itv-r button[aria-label]{flex:none;width:56px}
 </style>
 </head>
 <body>
@@ -191,6 +203,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;b
 <div class="fiche" id="fiche"></div>
 <div class="pop" id="pop"></div>
 <div class="chr" id="chr"></div>
+<div class="itv" id="itv"></div>
 <script>
 {
 const URL_API = 'https://fnczmpjfzkskimqawimw.supabase.co/rest/v1/rpc/';
@@ -237,8 +250,13 @@ function demoMuscu(auj) {
     { nom: 'BLOC 1', series: 5, repos: '2 min 30 s', exos: [X('PRESS MACHINE', '8', '60', '%', '2-0-1', 'Dos bien plaqué au dossier, redescends en contrôle.'), X('SPLIT JERK KB', '4', '12', 'kg', 'Explosif', 'Dip court, pousse avec les jambes.', true)] },
     { nom: 'BLOC 2', series: 4, repos: '1 min 30 s', exos: [X('Knee tuck sur swiss ball', '8', '', '', '2-1-2', ''), X('Leg curl sur swiss ball', '8', '', '', '1-0-4', 'Bassin haut, retiens 4 s au retour.')] },
     { nom: 'BLOC 3', series: 3, repos: '1 min', exos: [X('DRAPEAU', '4', '', '', 'Lent', ''), X('ROTATION D/G SWISSBALL', '8', '', '', 'Contrôle', '', true)] }] };
-  S.blocs.forEach((b, bi) => b.exos.forEach((e, ei) => { e.cle = 's0b' + bi + 'e' + ei; }));
-  return { contenus: { d2: [S], d0: [JSON.parse(JSON.stringify(Object.assign({}, S, { titre: 'MOULAYE / MELVIN FORCE C2' })))] }, saisies: [{ seance_id: 'd0', exo_cle: 's0b0e0', exo: 'PRESS MACHINE', series: [52, 55, 55, 57, 57], valide: true, jour: addJ(auj, -2) }, { seance_id: 'd0', exo_cle: 's0b0e1', exo: 'SPLIT JERK KB', series: [10, 12, 12, 12, 12], valide: true, jour: addJ(auj, -2) }], maxis: { 'PRESS MACHINE': 95 } };
+  const C = (n, code, type, rep, trav, travU, rec, recT, int, intU, note) => ({ n, img: '', reps: '', charge: '', unit: '', tempo: '', note: note || '', cote: false, sr: [], cardio: true, nbReps: rep, trav, travU, rec, recT, int, intU, schema: { code, type, lieux: [] } });
+  const K = { titre: 'CARDIO TERRAIN + PISTE', objectif: 'PMA', duree: '50', rpe: '8', cycle: 'CYCLE 2', joueurs: [], blocs: [
+    { nom: 'CARDIO', type: 'cardio', lieu: 'Terrain', series: 2, repos: '3 min', exos: [C('Intermittent 15/15', '15/15', 'inter', 12, 15, 's', 15, 'passive', 95, 'vmi')] },
+    { nom: 'PISTE', type: 'cardio', lieu: 'Piste', series: 1, repos: '', exos: [C('400 m répétés', '400', 'frac', 4, 400, 'm', 90, 'marche', 85, 'vmi'), C('Course continue', 'RUN', 'cont', 1, 10, 'min', '', 'passive', 2, 'fc', 'Retour au calme.')] },
+    { nom: 'CIRCUIT', series: 3, repos: '1 min', exos: [X('GOBELET SQUAT', '10', '20', 'kg', '2-0-1', ''), C('Navettes 5-10-5', '5-10-5', 'sprint', 1, 20, 'm', '', 'passive', '', 'max')] }] };
+  [S, K].forEach(y => y.blocs.forEach((b, bi) => b.exos.forEach((e, ei) => { e.cle = 's0b' + bi + 'e' + ei; })));
+  return { cardio: { vmi: 19.5, vmi_date: addJ(auj, -30), fc_max: 190 }, contenus: { d2: [S], d3: [K], d0: [JSON.parse(JSON.stringify(Object.assign({}, S, { titre: 'MOULAYE / MELVIN FORCE C2' })))] }, saisies: [{ seance_id: 'd0', exo_cle: 's0b0e0', exo: 'PRESS MACHINE', series: [52, 55, 55, 57, 57], valide: true, jour: addJ(auj, -2) }, { seance_id: 'd0', exo_cle: 's0b0e1', exo: 'SPLIT JERK KB', series: [10, 12, 12, 12, 12], valide: true, jour: addJ(auj, -2) }], maxis: { 'PRESS MACHINE': 95 } };
 }
 async function rpc(fn, args) {
   if (DEMO) {
@@ -382,7 +400,8 @@ function chargeDe(e, si) { // [grand texte, petit texte, kg conseillés]
   return [String(c), 'charge', null];
 }
 const repsDe = (e, si) => ((e.sr || [])[si] || {}).reps || e.reps || '—';
-const imgHTML = (e, k) => e.img ? '<img src="' + esc(e.img) + '" alt="" loading="lazy"' + (k ? ' data-act="fiche" data-k="' + esc(k) + '"' : '') + '>' : '<span class="ph"' + (k ? ' data-act="fiche" data-k="' + esc(k) + '"' : '') + '>' + ICO.photo + '</span>';
+const srcDe = e => e.img || (e.cardio && e.schema ? cdSchema(e.schema) : '');
+const imgHTML = (e, k) => srcDe(e) ? '<img src="' + esc(srcDe(e)) + '" alt="" loading="lazy"' + (k ? ' data-act="fiche" data-k="' + esc(k) + '"' : '') + '>' : '<span class="ph"' + (k ? ' data-act="fiche" data-k="' + esc(k) + '"' : '') + '>' + ICO.photo + '</span>';
 
 /* ---------- planning ---------- */
 const sDe = id => D.seances.find(x => x.id === id);
@@ -452,7 +471,14 @@ function seriesHTML(sid, e, k, ns, ok) {
   const v = (SA[sid + '|' + e.cle] || {}).series || [], kg = !!e.charge; // sans charge : le joueur note ses répétitions
   return '<div class="series" style="grid-template-columns:repeat(' + Math.min(ns, 6) + ',minmax(0,1fr))">' + Array.from({ length: ns }, (_, s) => { const x = v[s], c = kg ? chargeDe(e, s)[2] : num(repsDe(e, s)); return '<label class="se' + (x != null ? ' ok' : '') + '"><small>S' + (s + 1) + (x != null ? ' ✓' : '') + '</small><input inputmode="decimal" data-ch="' + esc(k) + '" data-s="' + s + '" value="' + (x == null ? '' : esc(String(x).replace('.', ','))) + '" placeholder="' + esc(c != null ? String(c).replace('.', ',') : '—') + '"' + (ok ? '' : ' disabled') + '><span class="u">' + (kg ? 'kg' : 'réps') + '</span></label>'; }).join('') + '</div>';
 }
+const estCd = b => b.type === 'cardio' || ((b.exos || []).length > 0 && b.exos.every(e => e.cardio));
+const VMI = () => (M.cardio || {}).vmi;
+function seriesCd(sid, e, k, ns, ok) {
+  const v = (SA[sid + '|' + e.cle] || {}).series || [];
+  return '<div class="series" style="grid-template-columns:repeat(' + Math.min(ns, 6) + ',minmax(0,1fr))">' + Array.from({ length: ns }, (_, s) => '<button class="se' + (v[s] != null ? ' ok' : '') + '" data-act="cds" data-k="' + esc(k) + '" data-s="' + s + '"' + (ok ? '' : ' disabled') + '>S' + (s + 1) + (v[s] != null ? ' ✓' : '') + '</button>').join('') + '</div>';
+}
 function stats(e) {
+  if (e.cardio) return '<div class="st">' + cdCases(e, M.cardio).map(([t, v, p], i) => '<div' + (i === 1 ? ' class="a"' : '') + '><small>' + esc(t) + '</small><b class="' + (v.length > 12 ? 'lg' : v.length > 8 ? 'md' : '') + '">' + esc(v) + '</b><em>' + (esc(p) || '&nbsp;') + '</em></div>').join('') + '</div>';
   const c = chargeDe(e, 0);
   return '<div class="st"><div><small>RÉPS</small><b>' + esc(e.reps || '—') + '</b><em>' + (e.cote ? 'par côté' : (e.sr || []).length ? 'variables' : '&nbsp;') + '</em></div><div class="a"><small>CHARGE</small><b>' + esc(c[0]) + '</b><em>' + esc((e.sr || []).length ? 'varie selon la série' : c[1]) + '</em></div><div><small>TEMPO</small><b' + (String(e.tempo || '').length > 6 ? ' style="font-size:19px;line-height:1.35"' : '') + '>' + esc(e.tempo || '—') + '</b><em>&nbsp;</em></div></div>';
 }
@@ -469,9 +495,10 @@ function drawMuscu(app, bandeau) {
     if (xi === 0) h += '<div class="tete"><div class="l"><span>Progression</span><b>' + f + ' / ' + n + ' exercices validés</b></div><div class="prog"><i style="width:' + (n ? Math.round(100 * f / n) : 0) + '%"></i></div></div>';
     (x.blocs || []).forEach((b, bi) => {
       const rep = secondes(b.repos);
-      h += '<div class="bloc"><div class="bh"><span class="tag">' + esc(b.nom || 'Bloc ' + (bi + 1)) + '</span><div class="info"><b>' + b.series + ' série' + (b.series > 1 ? 's' : '') + '</b>' + (b.repos ? '<br>repos ' + esc(b.repos) : '') + '</div>' + (rep ? '<button class="pill chrono" data-act="chrono" data-sec="' + rep + '" data-lb="' + esc(b.nom || '') + '">' + ICO.chrono + mmss(rep) + '</button>' : '') + '</div>';
+      const cd = estCd(b), jouable = (b.exos || []).some(e => e.cardio);
+      h += '<div class="bloc' + (cd ? ' cd' : '') + '"><div class="bh"><span class="tag">' + esc(b.nom || 'Bloc ' + (bi + 1)) + '</span><div class="info"><b>' + b.series + ' série' + (b.series > 1 ? 's' : '') + '</b>' + (b.repos && (!cd || b.series > 1) ? '<br>' + (cd ? 'récup ' : 'repos ') + esc(b.repos) : '') + (cd && b.lieu ? '<br>' + esc(b.lieu) : '') + '</div>' + (cd && jouable ? '<button class="lance" data-act="cdl" data-id="' + esc(s.id) + '" data-x="' + xi + '" data-b="' + bi + '">▶ Lancer</button>' : rep ? '<button class="pill chrono" data-act="chrono" data-sec="' + rep + '" data-lb="' + esc(b.nom || '') + '">' + ICO.chrono + mmss(rep) + '</button>' : '') + '</div>';
       (b.exos || []).forEach((e, ei) => { const k = s.id + '|' + e.cle, v = SA[k] || {};
-        h += '<div class="exo' + (v.valide ? ' fait' : '') + '"><div class="eh"><span class="num">' + (ei + 1) + '</span>' + imgHTML(e, k) + '<div class="n" data-act="fiche" data-k="' + esc(k) + '"><b>' + esc(e.n) + '</b><span class="voir">Voir la fiche ›</span></div><button class="val" data-act="val" data-k="' + esc(k) + '" aria-label="Valider l’exercice"' + (ok ? '' : ' disabled') + '>' + ICO.check + '</button></div>' + stats(e) + seriesHTML(s.id, e, k, +b.series || 1, ok) + (e.note ? '<div class="note">' + esc(e.note) + '</div>' : '') + '</div>'; });
+        h += '<div class="exo' + (e.cardio ? ' cdl' : '') + (v.valide ? ' fait' : '') + '"><div class="eh"><span class="num">' + (ei + 1) + '</span>' + imgHTML(e, k) + '<div class="n" data-act="fiche" data-k="' + esc(k) + '"><b>' + esc(e.n) + '</b><span class="voir">Voir la fiche ›</span></div><button class="val" data-act="val" data-k="' + esc(k) + '" aria-label="Valider l’exercice"' + (ok ? '' : ' disabled') + '>' + ICO.check + '</button></div>' + stats(e) + (e.cardio ? (cd ? '' : '<button class="lance" style="width:100%;margin-top:8px" data-act="cdl" data-id="' + esc(s.id) + '" data-x="' + xi + '" data-b="' + bi + '" data-e="' + ei + '">▶ Lancer</button>') + seriesCd(s.id, e, k, +b.series || 1, ok) : seriesHTML(s.id, e, k, +b.series || 1, ok)) + (e.note ? '<div class="note">' + esc(e.note) + '</div>' : '') + '</div>'; });
       h += '</div>';
     });
   });
@@ -484,12 +511,12 @@ function drawFiche() {
   if (!r) { f.classList.remove('on'); document.body.style.overflow = ''; return; }
   const { s, b, e } = r, L = exosDe(s.id).map(([, , y]) => s.id + '|' + y.cle), p = L.indexOf(fiche), c = chargeDe(e, 0), v = SA[fiche] || {}, rep = secondes(b.repos), ok = ouvert(s);
   f.innerHTML = '<div class="in"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><button class="retour" data-act="ffiche">' + ICO.back + 'Séance</button><span class="pill">Exercice ' + (p + 1) + ' / ' + L.length + '</span></div>' +
-    (e.img ? '<div class="fimg"><img src="' + esc(e.img) + '" alt="' + esc(e.n) + '"></div>' : '') +
+    (srcDe(e) ? '<div class="fimg"><img src="' + esc(srcDe(e)) + '" alt="' + esc(e.n) + '"></div>' : '') +
     '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap"><span class="tag">' + esc(b.nom) + '</span><span class="pill">' + b.series + ' séries</span>' + (b.repos ? '<span class="pill">repos ' + esc(b.repos) + '</span>' : '') + '</div><h1>' + esc(e.n) + '</h1>' +
-    '<div class="big4"><div><small>SÉRIES</small><b>' + b.series + '</b><em>&nbsp;</em></div><div><small>RÉPS</small><b>' + esc(e.reps || '—') + '</b><em>' + (e.cote ? 'par côté' : '&nbsp;') + '</em></div><div class="a"><small>CHARGE</small><b>' + esc(c[0]) + '</b><em>' + esc(c[1]) + '</em></div><div><small>TEMPO</small><b' + (String(e.tempo || '').length > 7 ? ' style="font-size:26px;line-height:1.38"' : '') + '>' + esc(e.tempo || '—') + '</b><em>&nbsp;</em></div></div>' +
+    (e.cardio ? '<div class="exo cdl" style="border:0;border-radius:18px;margin-bottom:12px">' + stats(e) + '</div>' : '<div class="big4"><div><small>SÉRIES</small><b>' + b.series + '</b><em>&nbsp;</em></div><div><small>RÉPS</small><b>' + esc(e.reps || '—') + '</b><em>' + (e.cote ? 'par côté' : '&nbsp;') + '</em></div><div class="a"><small>CHARGE</small><b>' + esc(c[0]) + '</b><em>' + esc(c[1]) + '</em></div><div><small>TEMPO</small><b' + (String(e.tempo || '').length > 7 ? ' style="font-size:26px;line-height:1.38"' : '') + '>' + esc(e.tempo || '—') + '</b><em>&nbsp;</em></div></div>') +
     ((e.sr || []).length ? '<div class="card"><b>Détail des séries</b><table style="margin-top:6px"><tr><th>Série</th><th>Réps</th><th>Charge</th></tr>' + e.sr.map((x, i) => '<tr><td>S' + (i + 1) + '</td><td>' + esc(repsDe(e, i)) + '</td><td>' + esc(chargeDe(e, i)[0]) + '</td></tr>').join('') + '</table></div>' : '') +
     (e.note ? '<div class="card"><b>Consignes du coach</b><p style="white-space:pre-wrap">' + esc(e.note) + '</p></div>' : '') +
-    '<div class="card"><b>Tes séries</b>' + seriesHTML(s.id, e, fiche, +b.series || 1, ok) +
+    '<div class="card"><b>Tes séries</b>' + (e.cardio ? '<div class="cdl">' + seriesCd(s.id, e, fiche, +b.series || 1, ok) + '</div>' : seriesHTML(s.id, e, fiche, +b.series || 1, ok)) +
     '<div class="rang">' + (rep ? '<button class="btn noir" data-act="chrono" data-sec="' + rep + '" data-lb="' + esc(b.nom || '') + '">' + ICO.chrono + 'Récup ' + mmss(rep) + '</button>' : '') + '<button class="btn ' + (v.valide ? 'g' : 'vert') + '" data-act="val" data-k="' + esc(fiche) + '"' + (ok ? '' : ' disabled') + '>' + (v.valide ? 'Validé ✓' : 'Valider l’exo') + '</button></div></div>' +
     '<div class="rang"><button class="btn g" data-act="fiche" data-k="' + esc(L[p - 1] || '') + '"' + (p ? '' : ' disabled') + '>‹ Précédent</button><button class="btn g" data-act="fiche" data-k="' + esc(L[p + 1] || '') + '"' + (p < L.length - 1 ? '' : ' disabled') + '>Suivant ›</button></div></div>';
   f.classList.add('on'); document.body.style.overflow = 'hidden';
@@ -553,8 +580,8 @@ function drawReponses(app, bandeau) {
   const r = D.seances.filter(s => s.mon_rpe != null).sort((a, b) => b.jour.localeCompare(a.jour) || b.debut - a.debut);
   const w = D.wellness;
   // charges : meilleure série par exercice et par jour (exercices sans charge : répétitions, non affichées ici)
-  const sansCharge = {}; for (const id in M.contenus || {}) for (const x of M.contenus[id]) for (const b of x.blocs || []) for (const e of b.exos || []) if (!e.charge) sansCharge[e.n] = 1;
-  const par = {}; (M.saisies || []).forEach(x => { if (!x.exo || sansCharge[x.exo]) return; const v = (x.series || []).filter(y => y != null).map(Number); if (!v.length) return; (par[x.exo] = par[x.exo] || []).push([x.jour, Math.max(...v)]); });
+  const sansCharge = {}; for (const id in M.contenus || {}) for (const x of M.contenus[id]) for (const b of x.blocs || []) for (const e of b.exos || []) if (!e.charge || e.cardio) sansCharge[e.n] = 1;
+  const par = {}; (M.saisies || []).forEach(x => { if (!x.exo || sansCharge[x.exo]) return; const v = (x.series || []).filter(y => y != null).map(Number); if (!v.length || v.every(y => y === 1)) return; /* 1 = série cardio cochée, pas une charge */ (par[x.exo] = par[x.exo] || []).push([x.jour, Math.max(...v)]); });
   const exos = Object.keys(par).sort((a, b) => par[b][0][0].localeCompare(par[a][0][0]));
   const imgDe = n => { for (const id in M.contenus || {}) for (const x of M.contenus[id]) for (const b of x.blocs || []) for (const e of b.exos || []) if (e.n === n && e.img) return e.img; return ''; };
   app.innerHTML = bandeau + entete('Mes progrès', '8 DERNIÈRES SEMAINES') +
@@ -564,7 +591,7 @@ function drawReponses(app, bandeau) {
     '<div class="card"><h2 style="margin-top:2px">RPE des séances</h2>' + (r.length ? '<table><tr><th>Séance</th><th>Jour</th><th>RPE</th></tr>' + r.map(s => '<tr><td>' + esc(s.titre) + '</td><td>' + esc(fmt(s.jour)) + '</td><td><b>' + s.mon_rpe + '</b></td></tr>').join('') + '</table>' : '<p class="empty">Pas encore de RPE.</p>') + '</div>';
 }
 function drawAide(app, bandeau) {
-  app.innerHTML = bandeau + '<div style="margin-bottom:10px"><button class="retour" data-tab="planning">' + ICO.back + 'Planning</button></div><h1>Aide</h1>' + carteRappels(false) + '<div class="card"><b>Installer sur ton téléphone</b><p style="font-size:14px">iPhone : bouton Partager de Safari → « Sur l’écran d’accueil ».<br>Android : menu ⋮ de Chrome → « Ajouter à l’écran d’accueil ».</p></div><div class="card"><b>Ma muscu</b><p style="font-size:14px">Le jour de la séance, note la charge de chaque série : la case se met en vert. Quand toutes les séries sont remplies, l’exercice est validé. Tu peux aussi le valider avec le rond. Le minuteur de récup démarre tout seul après chaque série. Touche l’image d’un exercice pour voir sa fiche.</p></div><div class="card"><b>Le RPE</b><p style="font-size:14px">Environ 30 minutes après la séance, note l’effort de toute la séance de 0 (repos) à 10 (maximal). Sois honnête : il n’y a pas de bonne ou de mauvaise note.</p></div><div class="card"><b>Le bien-être</b><p style="font-size:14px">Le matin, 1 = mauvais, 5 = très bien. Si tu as mal ou une gêne quelque part, touche l’endroit sur le corps (face ou dos), puis dis si c’est une gêne, une douleur ou une blessure, et son intensité. Le staff est prévenu. Tu peux corriger ta réponse dans la journée.</p></div><div class="card"><b>Tes données</b><p style="font-size:14px">Seul le staff les voit. Pour les consulter ou les effacer, demande à ton préparateur.</p></div>';
+  app.innerHTML = bandeau + '<div style="margin-bottom:10px"><button class="retour" data-tab="planning">' + ICO.back + 'Planning</button></div><h1>Aide</h1>' + carteRappels(false) + '<div class="card"><b>Installer sur ton téléphone</b><p style="font-size:14px">iPhone : bouton Partager de Safari → « Sur l’écran d’accueil ».<br>Android : menu ⋮ de Chrome → « Ajouter à l’écran d’accueil ».</p></div><div class="card"><b>Ma muscu</b><p style="font-size:14px">Le jour de la séance, note la charge de chaque série : la case se met en vert. Quand toutes les séries sont remplies, l’exercice est validé. Tu peux aussi le valider avec le rond. Le minuteur de récup démarre tout seul après chaque série. Touche l’image d’un exercice pour voir sa fiche. Pour le cardio, « Lancer » démarre le minuteur travail / récup : garde l’appli ouverte et le son activé.</p></div><div class="card"><b>Le RPE</b><p style="font-size:14px">Environ 30 minutes après la séance, note l’effort de toute la séance de 0 (repos) à 10 (maximal). Sois honnête : il n’y a pas de bonne ou de mauvaise note.</p></div><div class="card"><b>Le bien-être</b><p style="font-size:14px">Le matin, 1 = mauvais, 5 = très bien. Si tu as mal ou une gêne quelque part, touche l’endroit sur le corps (face ou dos), puis dis si c’est une gêne, une douleur ou une blessure, et son intensité. Le staff est prévenu. Tu peux corriger ta réponse dans la journée.</p></div><div class="card"><b>Tes données</b><p style="font-size:14px">Seul le staff les voit. Pour les consulter ou les effacer, demande à ton préparateur.</p></div>';
 }
 
 document.addEventListener('click', async ev => {
@@ -585,6 +612,11 @@ document.addEventListener('click', async ev => {
   else if (a === 'fiche') { if (b.dataset.k) { fiche = b.dataset.k; drawFiche(); $('#fiche').scrollTo(0, 0); } }
   else if (a === 'ffiche') { fiche = null; draw(); }
   else if (a === 'chrono') chrono(+b.dataset.sec, b.dataset.lb || '');
+  else if (a === 'itv') cdBouton(b.dataset.v);
+  else if (a === 'cdl') { const y = seancesMu(b.dataset.id)[+b.dataset.x].blocs[+b.dataset.b], un = b.dataset.e; stopChrono(); cdLancer((un != null ? [y.exos[+un]] : y.exos).filter(e => e.cardio), un != null ? 1 : +y.series || 1, secondes(y.repos), VMI()); }
+  else if (a === 'cds') { const k = b.dataset.k, z = trouverExo(k); if (!z) return; const si = +b.dataset.s, v = SA[k] = SA[k] || { series: [], valide: false };
+    v.series = Array.from({ length: +z.b.series || 1 }, (_, n) => n === si ? (v.series[n] == null ? 1 : null) : (v.series[n] == null ? null : v.series[n]));
+    v.valide = v.series.every(y => y != null); enregistrer(k); draw(); }
   else if (a === 't') { if (b.dataset.v === 'x') stopChrono(); else { T.fin += +b.dataset.v * 1000; T.total = Math.max(T.total, Math.ceil((T.fin - Date.now()) / 1000)); tick(); } }
   else if (a === 'val') { const k = b.dataset.k, v = SA[k] = SA[k] || { series: [], valide: false }; v.valide = !v.valide; enregistrer(k); draw(); if (v.valide) toast('Exercice validé ✓'); }
   else if (a === 'terminer') { const s = sDe(b.dataset.id); stopChrono();
