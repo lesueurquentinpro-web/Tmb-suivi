@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
 <script src="corps.js"></script>
-<script src="cardio.js"></script>
+<script src="cardio.js?v=3"></script>
 <script>try{var t=localStorage.getItem('tmb-theme');if(t)document.documentElement.classList.add(t);}catch(e){}</script>
 <style>
 :root{color-scheme:light;--bg:#F1F2F5;--panel:#fff;--card:#F7F8FA;--soft:#F7F8FA;--line:#E1E4EA;--txt:#1F2937;--mid:#6B7686;--low:#9CA3AF;--faint:#9CA3AF;--acc:#EF7D22;--acc-soft:#FDE4C8;--sel-txt:#9A4A0C;--ink:#14161A;--vert:#2E9E6E;--green:#2E9E6E;--vert-soft:#DCF3E7;--red:#E5242C;--tagbg:#14161A;--todo:#FDE4C8;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06)}
@@ -195,6 +195,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;b
 .itv-b{height:8px;border-radius:4px;background:#33363E;overflow:hidden}.itv-b i{display:block;height:100%;width:0;background:#B5BAC4}.travail .itv-b i{background:#4DB9E0}.recup .itv-b i,.serie .itv-b i{background:#4CCB92}
 .itv-p{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}.itv-p i{width:11px;height:11px;border-radius:50%;background:#33363E}.itv-p .f{background:#4CCB92}.itv-p .c{background:#4DB9E0}
 .itv-r{display:flex;gap:8px;margin-top:16px;justify-content:center}.itv-r button{flex:1;height:52px;border-radius:16px;background:#33363E;color:#fff;font-weight:700}.itv-r button[aria-label]{flex:none;width:56px}
+.tps{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 14px;font-size:13.5px;color:var(--mid);border-top:1px solid var(--line)}.tps b{color:var(--ink)}.ech{white-space:pre-line;font-size:14px;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -251,10 +252,11 @@ function demoMuscu(auj) {
     { nom: 'BLOC 2', series: 4, repos: '1 min 30 s', exos: [X('Knee tuck sur swiss ball', '8', '', '', '2-1-2', ''), X('Leg curl sur swiss ball', '8', '', '', '1-0-4', 'Bassin haut, retiens 4 s au retour.')] },
     { nom: 'BLOC 3', series: 3, repos: '1 min', exos: [X('DRAPEAU', '4', '', '', 'Lent', ''), X('ROTATION D/G SWISSBALL', '8', '', '', 'Contrôle', '', true)] }] };
   const C = (n, code, type, rep, trav, travU, rec, recT, int, intU, note) => ({ n, img: '', reps: '', charge: '', unit: '', tempo: '', note: note || '', cote: false, sr: [], cardio: true, nbReps: rep, trav, travU, rec, recT, int, intU, schema: { code, type, lieux: [] } });
-  const K = { titre: 'CARDIO TERRAIN + PISTE', objectif: 'PMA', duree: '50', rpe: '8', cycle: 'CYCLE 2', joueurs: [], blocs: [
+  const K = { titre: 'CARDIO TERRAIN + PISTE', objectif: 'PMA', duree: '50', rpe: '8', cycle: 'CYCLE 2', joueurs: [], echauffement: { mob: 'Chevilles, hanches', act: 'Gammes athlétiques', spe: '', t: 10, tm: 4, ta: 6 }, blocs: [
     { nom: 'CARDIO', type: 'cardio', lieu: 'Terrain', series: 2, repos: '3 min', exos: [C('Intermittent 15/15', '15/15', 'inter', 12, 15, 's', 15, 'passive', 95, 'vmi')] },
     { nom: 'PISTE', type: 'cardio', lieu: 'Piste', series: 1, repos: '', exos: [C('400 m répétés', '400', 'frac', 4, 400, 'm', 90, 'marche', 85, 'vmi'), C('Course continue', 'RUN', 'cont', 1, 10, 'min', '', 'passive', 2, 'fc', 'Retour au calme.')] },
-    { nom: 'CIRCUIT', series: 3, repos: '1 min', exos: [X('GOBELET SQUAT', '10', '20', 'kg', '2-0-1', ''), C('Navettes 5-10-5', '5-10-5', 'sprint', 1, 20, 'm', '', 'passive', '', 'max')] }] };
+    { nom: 'AMRAP', type: 'amrap', temps: 12, series: 1, repos: '—', exos: [X('FENTE', '10', '', '', '', ''), C('Corde à sauter', 'ROPE', 'erg', 1, 50, 's', '', 'passive', 8, 'rpe'), Object.assign(X('Tours réalisés', '', '', '', '', ''), { tours: true })] },
+    { nom: 'CIRCUIT', type: 'circuit', series: 3, repos: '1 min', exos: [X('GOBELET SQUAT', '10', '20', 'kg', '2-0-1', ''), C('Navettes 5-10-5', '5-10-5', 'sprint', 1, 20, 'm', '', 'passive', '', 'max')] }] };
   [S, K].forEach(y => y.blocs.forEach((b, bi) => b.exos.forEach((e, ei) => { e.cle = 's0b' + bi + 'e' + ei; })));
   return { cardio: { vmi: 19.5, vmi_date: addJ(auj, -30), fc_max: 190 }, contenus: { d2: [S], d3: [K], d0: [JSON.parse(JSON.stringify(Object.assign({}, S, { titre: 'MOULAYE / MELVIN FORCE C2' })))] }, saisies: [{ seance_id: 'd0', exo_cle: 's0b0e0', exo: 'PRESS MACHINE', series: [52, 55, 55, 57, 57], valide: true, jour: addJ(auj, -2) }, { seance_id: 'd0', exo_cle: 's0b0e1', exo: 'SPLIT JERK KB', series: [10, 12, 12, 12, 12], valide: true, jour: addJ(auj, -2) }], maxis: { 'PRESS MACHINE': 95 } };
 }
@@ -469,7 +471,7 @@ function choixMu() {
 }
 function seriesHTML(sid, e, k, ns, ok) {
   const v = (SA[sid + '|' + e.cle] || {}).series || [], kg = !!e.charge; // sans charge : le joueur note ses répétitions
-  return '<div class="series" style="grid-template-columns:repeat(' + Math.min(ns, 6) + ',minmax(0,1fr))">' + Array.from({ length: ns }, (_, s) => { const x = v[s], c = kg ? chargeDe(e, s)[2] : num(repsDe(e, s)); return '<label class="se' + (x != null ? ' ok' : '') + '"><small>S' + (s + 1) + (x != null ? ' ✓' : '') + '</small><input inputmode="decimal" data-ch="' + esc(k) + '" data-s="' + s + '" value="' + (x == null ? '' : esc(String(x).replace('.', ','))) + '" placeholder="' + esc(c != null ? String(c).replace('.', ',') : '—') + '"' + (ok ? '' : ' disabled') + '><span class="u">' + (kg ? 'kg' : 'réps') + '</span></label>'; }).join('') + '</div>';
+  return '<div class="series" style="grid-template-columns:repeat(' + Math.min(ns, 6) + ',minmax(0,1fr))">' + Array.from({ length: ns }, (_, s) => { const x = v[s], c = kg ? chargeDe(e, s)[2] : num(repsDe(e, s)); return '<label class="se' + (x != null ? ' ok' : '') + '"><small>S' + (s + 1) + (x != null ? ' ✓' : '') + '</small><input inputmode="decimal" data-ch="' + esc(k) + '" data-s="' + s + '" value="' + (x == null ? '' : esc(String(x).replace('.', ','))) + '" placeholder="' + esc(c != null ? String(c).replace('.', ',') : '—') + '"' + (ok ? '' : ' disabled') + '><span class="u">' + (kg ? 'kg' : e.tours ? 'tours' : 'réps') + '</span></label>'; }).join('') + '</div>';
 }
 const estCd = b => b.type === 'cardio' || ((b.exos || []).length > 0 && b.exos.every(e => e.cardio));
 const VMI = () => (M.cardio || {}).vmi;
@@ -493,12 +495,17 @@ function drawMuscu(app, bandeau) {
   seancesMu(s.id).forEach((x, xi) => {
     h += '<h1>' + esc(x.titre) + '</h1><div class="chips">' + (x.objectif ? '<span class="pill acc">' + esc(x.objectif) + '</span>' : '') + (x.duree ? '<span class="pill">' + esc(x.duree) + ' min</span>' : '') + (x.rpe ? '<span class="pill">RPE visé ' + esc(x.rpe) + '</span>' : '') + (x.cycle ? '<span class="pill">' + esc(x.cycle) + '</span>' : '') + '</div>';
     if (xi === 0) h += '<div class="tete"><div class="l"><span>Progression</span><b>' + f + ' / ' + n + ' exercices validés</b></div><div class="prog"><i style="width:' + (n ? Math.round(100 * f / n) : 0) + '%"></i></div></div>';
+    const w = x.echauffement; if (w) h += '<div class="card"><b>Échauffement' + (+w.t ? ' · ' + String(+w.t).replace('.', ',') + ' min' : '') + '</b>' + [['Mobilisation', w.mob, +w.tm], ['Activation', w.act, +w.ta], ['Spécifique', w.spe, +w.ts]].filter(y => y[1] || y[2]).map(y => '<p class="ech"><b>' + y[0] + (y[2] ? ' ' + String(y[2]).replace('.', ',') + ' min' : '') + '</b>' + (y[1] ? ' · ' + esc(y[1]) : '') + '</p>').join('') + '</div>';
     (x.blocs || []).forEach((b, bi) => {
       const rep = secondes(b.repos);
       const cd = estCd(b), jouable = (b.exos || []).some(e => e.cardio);
-      h += '<div class="bloc' + (cd ? ' cd' : '') + '"><div class="bh"><span class="tag">' + esc(b.nom || 'Bloc ' + (bi + 1)) + '</span><div class="info"><b>' + b.series + ' série' + (b.series > 1 ? 's' : '') + '</b>' + (b.repos && (!cd || b.series > 1) ? '<br>' + (cd ? 'récup ' : 'repos ') + esc(b.repos) : '') + (cd && b.lieu ? '<br>' + esc(b.lieu) : '') + '</div>' + (cd && jouable ? '<button class="lance" data-act="cdl" data-id="' + esc(s.id) + '" data-x="' + xi + '" data-b="' + bi + '">▶ Lancer</button>' : rep ? '<button class="pill chrono" data-act="chrono" data-sec="' + rep + '" data-lb="' + esc(b.nom || '') + '">' + ICO.chrono + mmss(rep) + '</button>' : '') + '</div>';
+      h += '<div class="bloc' + (cd ? ' cd' : '') + '"><div class="bh"><span class="tag">' + esc(b.nom || 'Bloc ' + (bi + 1)) + '</span><div class="info"><b>' + esc(cdTitre(b)) + '</b>' + (b.repos && b.repos !== '—' && (!cd || b.series > 1) ? '<br>' + (cd ? 'récup ' : 'repos ') + esc(b.repos) : '') + (cd && b.lieu ? '<br>' + esc(b.lieu) : '') + '</div>' + (cd && jouable ? '<button class="lance" data-act="cdl" data-id="' + esc(s.id) + '" data-x="' + xi + '" data-b="' + bi + '">▶ Lancer</button>' : rep ? '<button class="pill chrono" data-act="chrono" data-sec="' + rep + '" data-lb="' + esc(b.nom || '') + '">' + ICO.chrono + mmss(rep) + '</button>' : '') + '</div>';
+      const chr = b.type === 'amrap' || b.type === 'emom';
+      if (chr) h += '<div class="tps"><span>' + (b.type === 'amrap' ? 'Enchaîne les exercices sans pause : le plus de tours possible.' : 'Un bip à chaque tour ; le temps qui reste sert de repos.') + '</span></div><button class="lance" style="display:block;width:calc(100% - 28px);margin:0 14px 12px;background:#EF7D22" data-act="fmt" data-id="' + esc(s.id) + '" data-x="' + xi + '" data-b="' + bi + '">▶ Minuteur ' + esc(cdTitre(b)) + '</button>';
       (b.exos || []).forEach((e, ei) => { const k = s.id + '|' + e.cle, v = SA[k] || {};
+        if (e.tours) { h += '<div class="exo' + (v.valide ? ' fait' : '') + '"><b>Tours réalisés</b>' + seriesHTML(s.id, e, k, 1, ok) + '</div>'; return; }
         h += '<div class="exo' + (e.cardio ? ' cdl' : '') + (v.valide ? ' fait' : '') + '"><div class="eh"><span class="num">' + (ei + 1) + '</span>' + imgHTML(e, k) + '<div class="n" data-act="fiche" data-k="' + esc(k) + '"><b>' + esc(e.n) + '</b><span class="voir">Voir la fiche ›</span></div><button class="val" data-act="val" data-k="' + esc(k) + '" aria-label="Valider l’exercice"' + (ok ? '' : ' disabled') + '>' + ICO.check + '</button></div>' + stats(e) + (e.cardio ? (cd ? '' : '<button class="lance" style="width:100%;margin-top:8px" data-act="cdl" data-id="' + esc(s.id) + '" data-x="' + xi + '" data-b="' + bi + '" data-e="' + ei + '">▶ Lancer</button>') + seriesCd(s.id, e, k, +b.series || 1, ok) : seriesHTML(s.id, e, k, +b.series || 1, ok)) + (e.note ? '<div class="note">' + esc(e.note) + '</div>' : '') + '</div>'; });
+      const t = cdBloc(b, VMI(), secondes(b.repos)); if (t) h += '<div class="tps"><span>Travail <b>' + cdMin(t.trav) + '</b></span><span>Durée du bloc <b>≈ ' + cdMin(t.duree) + '</b></span><span>Distance <b>' + (t.dist ? '≈ ' + Number(t.dist).toLocaleString('fr-FR') + ' m' : '—') + '</b></span></div>';
       h += '</div>';
     });
   });
@@ -509,7 +516,7 @@ function trouverExo(k) { const [sid, cle] = k.split('|'); for (const [x, b, e] o
 function drawFiche() {
   const f = $('#fiche'), r = fiche && trouverExo(fiche);
   if (!r) { f.classList.remove('on'); document.body.style.overflow = ''; return; }
-  const { s, b, e } = r, L = exosDe(s.id).map(([, , y]) => s.id + '|' + y.cle), p = L.indexOf(fiche), c = chargeDe(e, 0), v = SA[fiche] || {}, rep = secondes(b.repos), ok = ouvert(s);
+  const { s, b, e } = r, L = exosDe(s.id).filter(([, , y]) => !y.tours).map(([, , y]) => s.id + '|' + y.cle), p = L.indexOf(fiche), c = chargeDe(e, 0), v = SA[fiche] || {}, rep = secondes(b.repos), ok = ouvert(s);
   f.innerHTML = '<div class="in"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><button class="retour" data-act="ffiche">' + ICO.back + 'Séance</button><span class="pill">Exercice ' + (p + 1) + ' / ' + L.length + '</span></div>' +
     (srcDe(e) ? '<div class="fimg"><img src="' + esc(srcDe(e)) + '" alt="' + esc(e.n) + '"></div>' : '') +
     '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap"><span class="tag">' + esc(b.nom) + '</span><span class="pill">' + b.series + ' séries</span>' + (b.repos ? '<span class="pill">repos ' + esc(b.repos) + '</span>' : '') + '</div><h1>' + esc(e.n) + '</h1>' +
@@ -613,6 +620,7 @@ document.addEventListener('click', async ev => {
   else if (a === 'ffiche') { fiche = null; draw(); }
   else if (a === 'chrono') chrono(+b.dataset.sec, b.dataset.lb || '');
   else if (a === 'itv') cdBouton(b.dataset.v);
+  else if (a === 'fmt') { stopChrono(); cdLancerBloc(seancesMu(b.dataset.id)[+b.dataset.x].blocs[+b.dataset.b]); }
   else if (a === 'cdl') { const y = seancesMu(b.dataset.id)[+b.dataset.x].blocs[+b.dataset.b], un = b.dataset.e; stopChrono(); cdLancer((un != null ? [y.exos[+un]] : y.exos).filter(e => e.cardio), un != null ? 1 : +y.series || 1, secondes(y.repos), VMI()); }
   else if (a === 'cds') { const k = b.dataset.k, z = trouverExo(k); if (!z) return; const si = +b.dataset.s, v = SA[k] = SA[k] || { series: [], valide: false };
     v.series = Array.from({ length: +z.b.series || 1 }, (_, n) => n === si ? (v.series[n] == null ? 1 : null) : (v.series[n] == null ? null : v.series[n]));
