@@ -69,6 +69,20 @@ function cdCases(e, P) {
   }
   return [a, b, c];
 }
+const cdMin = s => s < 600 ? cdDur(s) : Math.round(s / 60) + ' min';
+/* En-tête d'un bloc : AMRAP 40 min, EMOM 10 × 1 min, circuit 3 tours, sinon les séries. */
+const cdTitre = b => { const n = +b.series || 1; return b.type === 'amrap' ? (+b.temps || 20) + ' min' : b.type === 'emom' ? (+b.nb_tours || 10) + ' × ' + (+b.duree_tour || 1) + ' min' : n + (b.type === 'circuit' ? ' tour' : ' série') + (n > 1 ? 's' : ''); };
+/* Travail, durée et distance d'un bloc cardio avec la VMI du joueur ; sans vitesse connue, l'estimation de Prépa (b.tps) ; null si rien. */
+function cdBloc(b, vmi, repos) {
+  const E = (b.exos || []).filter(e => e.cardio), n = +b.series || 1; if (b.type !== 'cardio' || E.length !== (b.exos || []).length || !E.length) return b.tps || null;
+  let trav = 0, duree = 0, dist = 0;
+  for (const e of E) {
+    const ef = cdEfforts(e, vmi), r = +e.rep || +e.nbReps || 1; if (ef.includes(null)) return b.tps || null;
+    const t = ef.reduce((x, y) => x + y, 0) * r; trav += t; duree += t + r * (+e.rec || 0) * ef.length;
+    dist += e.travU === 'm' ? cdListe(e).reduce((x, y) => x + y, 0) * r : cdVit(e, vmi) / 3.6 * t;
+  }
+  return { trav: trav * n, duree: duree * n + (n - 1) * repos, dist: Math.round(dist * n) };
+}
 /* Toutes les étapes du minuteur : travail, récup, récup entre séries. */
 function cdEtapes(exos, series, repos, vmi) {
   const E = [{ t: 'pret', s: 10, n: exos[0].n }];
@@ -95,8 +109,16 @@ async function cdVerrou(oui) {
 }
 function cdLancer(exos, series, repos, vmi) {
   exos = exos.filter(e => cdListe(e).length); if (!exos.length) return;
+  cdDemarrer(cdEtapes(exos, series, repos, vmi), series);
+}
+/* AMRAP : un seul décompte. EMOM : un bip au début de chaque tour. */
+function cdLancerBloc(b) {
+  const am = b.type === 'amrap', n = am ? 1 : +b.nb_tours || 10, s = 60 * (am ? +b.temps || 20 : +b.duree_tour || 1), nom = b.nom || (am ? 'AMRAP' : 'EMOM');
+  cdDemarrer([{ t: 'pret', s: 10, n: nom }, ...Array.from({ length: n }, (_, i) => ({ t: 'travail', s, n: nom, r: i + 1, tot: am ? 0 : n, lb: 'Tour' }))], 1);
+}
+function cdDemarrer(E, series) {
   try { CDM.ac = CDM.ac || new (window.AudioContext || window.webkitAudioContext)(); CDM.ac.resume(); } catch (e) { /* */ }
-  clearInterval(CDM.id); CDM.E = cdEtapes(exos, series, repos, vmi); CDM.series = series; CDM.pause = false;
+  clearInterval(CDM.id); CDM.E = E; CDM.series = series; CDM.pause = false;
   CDM.id = setInterval(cdTic, 200); cdAller(0, Date.now()); cdVerrou(true);
 }
 function cdAller(i, debut) {
@@ -125,7 +147,7 @@ function cdDessin() {
   if (!x) { p.innerHTML = '<div class="itv-l">Terminé</div><div class="itv-t">Bravo !</div><div class="itv-r"><button data-act="itv" data-v="x">Fermer</button></div>'; return; }
   const suite = CDM.E[CDM.i + 1];
   p.innerHTML = '<div class="itv-l">' + { pret: 'Prépare-toi', travail: 'Travail', recup: 'Récup', serie: 'Récup entre séries' }[x.t] + '</div><div class="itv-t"></div><div class="itv-n">' + ech(x.n) + '</div>' +
-    '<div class="itv-s">' + (x.tot ? 'Rép. ' + x.r + ' / ' + x.tot + ' · ' : '') + (x.se ? 'série ' + x.se + ' / ' + CDM.series : '') + '</div><div class="itv-b"><i></i></div>' +
+    '<div class="itv-s">' + (x.tot ? (x.lb || 'Rép.') + ' ' + x.r + ' / ' + x.tot + ' · ' : '') + (x.se ? 'série ' + x.se + ' / ' + CDM.series : '') + '</div><div class="itv-b"><i></i></div>' +
     (x.tot > 1 && x.tot <= 40 ? '<div class="itv-p">' + Array.from({ length: x.tot }, (_, k) => '<i class="' + (k + 1 < x.r || (k + 1 === x.r && x.t === 'recup') ? 'f' : k + 1 === x.r ? 'c' : '') + '"></i>').join('') + '</div>' : '') +
     '<div class="itv-r"><button data-act="itv" data-v="p">' + (CDM.pause ? '▶ Reprendre' : '❚❚ Pause') + '</button><button data-act="itv" data-v="s">' + (x.s == null ? 'J’ai fini ›' : suite ? 'Passer ›' : 'Finir ›') + '</button><button data-act="itv" data-v="x" aria-label="Fermer le minuteur">✕</button></div>';
   cdTemps();
